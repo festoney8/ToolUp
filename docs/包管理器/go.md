@@ -8,11 +8,19 @@
 - https://go.dev/doc/toolchain
 - https://go.dev/doc/go1.18
 - https://pkg.go.dev/go/version
-- https://pkg.go.dev/golang.org/x/mod/semver
 
 ## 执行环境
 
 所有命令在系统临时目录下新建的空目录中执行。
+
+## 版本解析
+
+`GOTOOLCHAIN` 版本比对，移植 go 标准库 `go/version` 的代码实现 valid 和 compare
+
+- https://github.com/golang/go/tree/master/src/internal/gover
+- https://github.com/golang/go/tree/master/src/go/version
+
+semver 版本比对，用 https://www.npmjs.com/package/semver
 
 ## 版本检测
 
