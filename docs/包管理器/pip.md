@@ -87,7 +87,7 @@ python3 -c "import sys, sysconfig, os; print(sys.prefix == sys.base_prefix and o
 - 不解析升级命令的输出
 
 ```shell
-python3 -m pip install --upgrade <PACKAGE>==<VERSION>
+python3 -m pip install [--user] --upgrade <PACKAGE>==<VERSION>
 ```
 
 ### 升级结果
@@ -122,8 +122,29 @@ print(json.dumps(packages))
 输出一行 json，形如
 
 ```json
-{"pyflakes": "4.1.0", "argcomplete": "3.8.0", "mitmproxy": "12.3.1", "fonttools": "4.68.0", "Flask": "3.1.3", "flake8": "7.5.0", "chardet": "7.7.0", "idna": "3.20", "charset-normalizer": "3.5.2", "pip": "26.3", "pycodestyle": "2.15.0", "cffi": "2.1.1"}
+{
+  "pyflakes": "4.1.0",
+  "argcomplete": "3.8.0",
+  "mitmproxy": "12.3.1",
+  "fonttools": "4.68.0",
+  "Flask": "3.1.3",
+  "flake8": "7.5.0",
+  "chardet": "7.7.0",
+  "idna": "3.20",
+  "charset-normalizer": "3.5.2",
+  "pip": "26.3",
+  "pycodestyle": "2.15.0",
+  "cffi": "2.1.1"
+}
 ```
+
+### 区分 user 和 no user
+
+```shell
+python3 -m pip list --user --format json
+```
+
+这些包在升级时要加上 `--user` 参数
 
 ### 筛选包名
 
