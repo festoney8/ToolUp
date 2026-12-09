@@ -59,10 +59,9 @@ bun update -g [--latest] <PACKAGE>
 
 ### 升级结果
 
-- exitcode 非零时
-  - 升级失败
+- exitcode 非零时升级失败
+- 打印 `error:` 开头的行表示升级失败
 - exitcode = 0 时
-  - 打印 `error:` 开头的行表示升级失败
   - 在不使用 `--trust` 时，打印包含 `Blocked` 的内容表示安装成功但出现了生命期脚本拦截，提示用户手动解决问题
   - 其余情况视为成功
 
