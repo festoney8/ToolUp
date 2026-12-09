@@ -34,7 +34,7 @@ pnpm --version
 11.0.0-rc.0
 ```
 
-整行 trim 后按 SemVer 校验，匹配失败视为无 pnpm 环境。
+find version 寻找 semver，失败视为无 pnpm 环境。
 
 ### 版本比对
 
@@ -44,6 +44,7 @@ pnpm 版本按 SemVer 解析 valid 后比较大小。
 
 - 系统：全系统
 - pnpm：11.1.0 及以上
+- 不支持 sudo 用户使用 pnpm v12
 
 ## 升级命令
 
@@ -64,7 +65,14 @@ pnpm update --reporter=ndjson -g [--latest] <PACKAGE> </dev/null
 - exitcode = 0 时，解析 ndjson 输出中，包含 `"name":"pnpm:ignored-scripts"` 的行的 packageNames 字段
 
   ```json
-  {"time":1796694508256,"hostname":"PC","pid":61985,"name":"pnpm:ignored-scripts","level":"debug","packageNames":["esbuild@0.28.2"]}
+  {
+    "time": 1796694508256,
+    "hostname": "PC",
+    "pid": 61985,
+    "name": "pnpm:ignored-scripts",
+    "level": "debug",
+    "packageNames": ["esbuild@0.28.2"]
+  }
   ```
 
   packageNames 列表非空则表示：升级成功，但需要用户手动处理 pnpm 生命周期脚本问题。

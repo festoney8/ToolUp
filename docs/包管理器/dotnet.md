@@ -29,7 +29,7 @@ dotnet tool -h
 
 ## 版本号解析
 
-移植 https://github.com/NuGet/NuGet.Client/tree/dev/src/NuGet.Core/NuGet.Versioning 的 nuget version 版本号 valid 和 compare
+分析 https://github.com/NuGet/NuGet.Client/tree/dev/src/NuGet.Core/NuGet.Versioning 的 nuget version 版本号 valid 和 compare
 
 ## 版本检测
 
@@ -149,7 +149,7 @@ nbgv                                   3.10.94          nbgv
 全是短横的分隔行后面的内容是正文，只解析后面的内容，正则捕获
 
 ```
-^(?P<package_id>\w+(?:[.-]\w+)*)\s+(?P<version>\S+)\s+(?P<commands>.+)$
+^(?<package_id>\w+(?:[.-]\w+)*)\s+(?<version>\S+)\s+(?<commands>.+)$
 ```
 
 ## 更新检测

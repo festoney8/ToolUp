@@ -15,12 +15,10 @@
 
 ## 版本解析
 
-`GOTOOLCHAIN` 版本比对，移植 go 标准库 `go/version` 的代码实现 valid 和 compare
+`GOTOOLCHAIN` 版本比对，分析 go 标准库 `go/version` 的代码实现 valid 和 compare
 
 - https://github.com/golang/go/tree/master/src/internal/gover
 - https://github.com/golang/go/tree/master/src/go/version
-
-semver 版本比对，用 https://www.npmjs.com/package/semver
 
 ## 版本检测
 
@@ -162,9 +160,9 @@ gopls: go1.27.4
 正则捕获：
 
 ```
-^\s*path\s+(?P<path>\S+)$
+^\s*path\s+(?<path>\S+)$
 
-^\s*mod\s+(?P<module>\S+)\s+(?P<version>\S+)(?:\s+\S+)?\s*$
+^\s*mod\s+(?<module>\S+)\s+(?<version>\S+)(?:\s+\S+)?\s*$
 ```
 
 `version` 再用 `semver.IsValid` 判断和比较。

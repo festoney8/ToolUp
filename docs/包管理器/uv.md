@@ -90,7 +90,7 @@ toolup-fixture v0.2.0 [required: >=0.1.0]
 解析用正则，逐行匹配
 
 ```
-^(?P<package>[a-zA-Z0-9](?:[a-zA-Z0-9._-]*[a-zA-Z0-9])?)\sv(?P<version>\S+)(?:\s\[required:\s*(?P<specifier>[^\]]+?)\])?$
+^(?<package>[a-zA-Z0-9](?:[a-zA-Z0-9._-]*[a-zA-Z0-9])?)\sv(?<version>\S+)(?:\s\[required:\s*(?<specifier>[^\]]+?)\])?$
 ```
 
 ## 更新检测
@@ -134,7 +134,7 @@ toolup-fixture v0.1.0 [required: >=0.1.0] [latest: 0.2.0]
 解析用正则，逐行匹配，`required` 可能不存在
 
 ```
-^(?P<package>[a-zA-Z0-9](?:[a-zA-Z0-9._-]*[a-zA-Z0-9])?)\sv(?P<current_version>\S+)(?:\s\[required:\s*(?P<specifier>.+?)\])?\s\[latest:\s*(?P<latest_version>[^\]]+)\]$
+^(?<package>[a-zA-Z0-9](?:[a-zA-Z0-9._-]*[a-zA-Z0-9])?)\sv(?<current_version>\S+)(?:\s\[required:\s*(?<specifier>.+?)\])?\s\[latest:\s*(?<latest_version>[^\]]+)\]$
 ```
 
 ## 不得更新的包
