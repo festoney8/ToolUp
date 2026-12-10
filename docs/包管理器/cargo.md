@@ -55,7 +55,7 @@ cargo 版本按 SemVer 先 valid 再比较大小
 - cargo 1.51–1.99 添加 `--locked` 参数，其余 cargo 版本不加
 
 ```shell
-cargo install --locked <CRATE> --version <VERSION>
+cargo install [--locked <CRATE>] --version <VERSION>
 ```
 
 ### 升级结果

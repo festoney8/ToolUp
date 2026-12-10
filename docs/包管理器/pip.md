@@ -83,11 +83,11 @@ python3 -c "import sys, sysconfig, os; print(sys.prefix == sys.base_prefix and o
 
 ## 升级命令
 
-- 明确指定包名和版本号
+- 明确指定包名
 - 不解析升级命令的输出
 
 ```shell
-python3 -m pip install [--user] --upgrade <PACKAGE>==<VERSION>
+python3 -m pip install [--user] --upgrade <PACKAGE>
 ```
 
 ### 升级结果

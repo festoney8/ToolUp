@@ -77,10 +77,9 @@ dotnet --version
 
 - 当前版本 >= 目标版本时禁止升级
 - 不解析升级命令的输出
-- `--version` 传确切的版本号
 
 ```shell
-dotnet tool update --ignore-failed-sources -g <PACKAGE_ID> --version <VERSION>
+dotnet tool update --ignore-failed-sources -g <PACKAGE_ID>
 ```
 
 ### 升级结果
@@ -237,6 +236,7 @@ dotnet package search <PACKAGE_ID> --exact-match --format json
 解析方法：
 
 - 顶层 problems 或者单个源的 problems 非空时，打日志
-- `searchResult` 是数组，用户配置了几个源就有几项。合并这几项中的packages列表，按包名+版本号去重，得到每个包的全部版本。
+- `searchResult` 是数组，用户配置了几个源就有几项。合并这几项中的 packages 列表，按包名+版本号去重，得到每个包的全部版本。
 - packages 中 version 用 nuget version 解析后比大小
 - 版本号字段要兼容 `version` / `latestVersion` 两个 key 名
+- 最大的版本号是 latest
