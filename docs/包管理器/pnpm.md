@@ -58,6 +58,8 @@ pnpm update --reporter=ndjson -g [--latest] <PACKAGE> </dev/null
 
 ### 升级结果
 
+- 分别按行解析 stdout、stderr 中的 ndjson
+
 - 非零退出是失败
 
 - 出现 `ERR_PNPM_` 或 `ERR!` 关键词是失败

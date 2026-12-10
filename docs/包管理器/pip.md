@@ -65,7 +65,7 @@ Python 版本和 pip 版本都按 PEP 440 解析、比较。
 
 ## PEP 668 检测
 
-- 仅 pip >= 23.0.1 需要检测，更早的 pip 不认识 `EXTERNALLY-MANAGED`
+- 仅 pip >= 23.0 需要检测，更早的 pip 不认识 `EXTERNALLY-MANAGED`
 - 下面的 `python3` 替换为已确定的解释器
 - 输出 `True` 表示当前 Python 是受外部管理的系统环境，`False` 表示不受限
 - 用户同意忽略限制时，升级命令加环境变量 `PIP_BREAK_SYSTEM_PACKAGES=1`
