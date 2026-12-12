@@ -68,7 +68,7 @@ export async function runCli({ config, managers, flow, signal, logPath, progress
       const count = scan.packages.length
       return {
         columns: [scan.manager.name],
-        hint: `${scan.environment.version?.raw ?? 'Unknown'} · ${count} ${count === 1 ? 'tool' : 'tools'}`,
+        hint: `${count} ${count === 1 ? 'tool' : 'tools'}`,
         value: scan,
       }
     }),
