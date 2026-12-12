@@ -26,6 +26,14 @@ interface Attempt {
   result: UpdateResult
 }
 
+interface UpgradeProgress {
+  start(tool: Selection): void
+  finish(result: UpdateResult): void
+}
+
+export type Workflow = ReturnType<typeof workflow>
+export type Report = Awaited<ReturnType<Workflow['upgrade']>>
+
 const byPackage = (a: Selection, b: Selection) => a.order - b.order || a.name.localeCompare(b.name)
 
 export function workflow({ config, signal, log }: Pick<Context, 'config' | 'signal' | 'log'>) {
@@ -78,17 +86,22 @@ export function workflow({ config, signal, log }: Pick<Context, 'config' | 'sign
     })
   }
 
-  async function upgrade(selected: Selection[]) {
+  async function upgrade(selected: Selection[], progress?: UpgradeProgress) {
     const attempts: Attempt[] = []
     for (const tool of selected.toSorted(byPackage)) {
       signal?.throwIfAborted()
+      progress?.start(tool)
+      let result: UpdateResult
       try {
-        attempts.push({ tool, result: await tool.manager.update(tool) })
+        result = await tool.manager.update(tool)
       } catch (err) {
         signal?.throwIfAborted()
         log?.warn({ err, manager: tool.manager.name, name: tool.name }, 'Update failed')
-        attempts.push({ tool, result: { success: false } })
+        result = { success: false }
       }
+      signal?.throwIfAborted()
+      attempts.push({ tool, result })
+      progress?.finish(result)
     }
     return report(attempts)
   }

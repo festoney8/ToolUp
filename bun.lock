@@ -5,12 +5,14 @@
     "": {
       "name": "toolup",
       "dependencies": {
+        "@clack/core": "1.6.0",
         "@clack/prompts": "^1.9.0",
         "@renovatebot/pep440": "5",
         "ansi-escapes": "^7.3.0",
         "commander": "^15.1.0",
         "env-paths": "^4.0.0",
         "execa": "^10.2.1",
+        "fast-string-width": "3.0.2",
         "find-versions": "^6.0.0",
         "is-wsl": "^3.1.1",
         "native-is-elevated": "^0.9.0",
