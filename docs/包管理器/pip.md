@@ -25,7 +25,7 @@
   - 只在升级操作时按需使用
   - PEP 668 环境且 pip >= 23.0 时，根据用户设置中是否遵守 PEP 668，遵守时会默认拦截 pip install
 
-## 版本检测
+## 环境检测
 
 非零退出或无法解析版本号时，视为无 python/pip 环境。
 
@@ -63,7 +63,7 @@ pip 26.3 from /home/user/.local/lib/python3.13/site-packages/pip (python 3.13)
 
 Python 版本和 pip 版本都按 PEP 440 解析、比较。
 
-## PEP 668 检测
+### PEP 668 检测
 
 - 仅 pip >= 23.0 需要检测，更早的 pip 不认识 `EXTERNALLY-MANAGED`
 - 下面的 `python3` 替换为已确定的解释器
@@ -75,7 +75,7 @@ Python 版本和 pip 版本都按 PEP 440 解析、比较。
 python3 -c "import sys, sysconfig, os; print(sys.prefix == sys.base_prefix and os.path.exists(os.path.join(sysconfig.get_path('stdlib'), 'EXTERNALLY-MANAGED')))"
 ```
 
-## 环境限制
+### 环境限制
 
 - 系统：全系统
 - Python：3.8 及以上

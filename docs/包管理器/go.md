@@ -13,14 +13,7 @@
 
 所有命令在系统临时目录下新建的空目录中执行。
 
-## 版本解析
-
-`GOTOOLCHAIN` 版本比对，分析 go 标准库 `go/version` 的代码实现 valid 和 compare
-
-- https://github.com/golang/go/tree/master/src/internal/gover
-- https://github.com/golang/go/tree/master/src/go/version
-
-## 版本检测
+## 环境检测
 
 ### 版本查看
 
@@ -43,20 +36,17 @@ go1.27.4-X:fieldtrack
 
 非零退出或无法解析版本号时，视为无 go 环境。
 
-### 版本比对
+### 版本解析
 
-Go toolchain 版本使用 Go 自有排序规则；必须用标准库 `go/version` 校验版本号再比较大小，失败则视为无 go 环境。
+`GOTOOLCHAIN` 版本比对，分析 go 标准库 `go/version` 的代码实现 valid 和 compare
 
-## 环境限制
+- https://github.com/golang/go/tree/master/src/internal/gover
+- https://github.com/golang/go/tree/master/src/go/version
+
+### 环境限制
 
 - 系统：全系统
-- Go 版本：go1.18 及以上
-
-## 包版本解析与比较
-
-本节只用于列表命令和更新检测中的 module 版本，不属于包管理器自身版本检测。
-
-module 版本是带 `v` 前缀的 SemVer，使用 semver 库解析后比较大小。
+- go 版本：go1.18 及以上
 
 ## 升级命令
 
@@ -106,7 +96,7 @@ go version -m -json <BINARY>
 }
 ```
 
-- 非 go 程序输出 `could not read Go build info from ...: not a Go executable`，warn 跳过
+- 非 go 程序输出 `could not read go build info from ...: not a go executable`，warn 跳过
 - `Main` 为空或出现下面的 `(devel)` 时，warn 跳过
 
 ```json
@@ -195,5 +185,5 @@ go list -m -json github.com/go-delve/delve@latest
 - 命令错误、stdout 为空或解析失败，视为未获取到新版
 - 只关注 `Version` 和 `GoVersion`；字段缺失或解析失败时 warn 跳过
 - `Version` 与列表中的 `Version` 按「包版本解析与比较」比较，不小于当前版本才处理
-- `GoVersion` 补上 `go` 前缀后，用 `go/version` 与本地 Go 版本比较
-- `GoVersion` 高于本地 Go 且用户使用 `GOTOOLCHAIN=local` 时，warn 跳过
+- `GoVersion` 补上 `go` 前缀后，用 `go/version` 与本地 go 版本比较
+- `GoVersion` 高于本地 go 且用户使用 `GOTOOLCHAIN=local` 时，warn 跳过

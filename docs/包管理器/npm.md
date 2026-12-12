@@ -22,12 +22,7 @@
 - `NPM_CONFIG_COLOR=false` 关闭颜色
 - `npm_config_dangerously_allow_all_scripts=true` npm >= 12 的 install/update 操作，按用户要求使用，用于解决 allow script 问题
 
-## 环境限制
-
-- 系统：全系统
-- npm：v8 及以上
-
-## 版本检测
+## 环境检测
 
 ### 版本查看
 
@@ -47,7 +42,12 @@ find version 寻找 semver，失败视为无 npm 环境。
 
 ### 版本比对
 
-npm 版本按 SemVer 解析后比较大小。
+npm 版本按 semver 解析后比较大小。
+
+### 环境限制
+
+- 系统：全系统
+- npm：v8 及以上
 
 ## 升级命令
 

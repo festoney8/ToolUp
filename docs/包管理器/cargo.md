@@ -15,7 +15,7 @@
 - `CARGO_TERM_PROGRESS_WHEN=never` 无进度条
 - `CARGO_TERM_UNICODE=false` 纯 ASCII 绘制
 
-## 版本检测
+## 环境检测
 
 ### 版本查看
 
@@ -38,16 +38,26 @@ cargo 1.85.0 (d73d2caf9 2024-12-31) (MyCustomBuild 1.85.0-3)
 - 非零退出或无法解析版本号时，视为无 cargo 环境
 - rustc 版本默认和 cargo 一致
 
-### 版本比对
+### cargo-binstall 支持
 
-cargo 版本按 SemVer 先 valid 再比较大小
+```shell
+cargo binstall -h
+```
 
-## 环境限制
+不解析输出。非零退出说明不支持，正常退出说明支持 cargo-binstall
+
+### cargo 版本比对
+
+cargo 版本按 semver 先 valid 再比较大小
+
+### 环境限制
 
 - 系统支持：全系统
 - cargo 版本：1.41 及以上
 
 ## 升级命令
+
+### 普通升级命令
 
 - 升级过程需要编译，可能很慢
 - 应明确指定版本号
@@ -55,7 +65,16 @@ cargo 版本按 SemVer 先 valid 再比较大小
 - cargo 1.51–1.99 添加 `--locked` 参数，其余 cargo 版本不加
 
 ```shell
-cargo install [--locked <CRATE>] --version <VERSION>
+cargo install [--locked] <CRATE> --version <VERSION>
+```
+
+### 快速升级命令
+
+- 仅在支持 cargo-binstall 时可用
+- 仅在用户在设置里启用相应开关时使用
+
+```shell
+cargo binstall <CRATE> --version <VERSION>
 ```
 
 ### 升级结果

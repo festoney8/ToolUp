@@ -27,11 +27,7 @@
 dotnet tool -h
 ```
 
-## 版本号解析
-
-分析 https://github.com/NuGet/NuGet.Client/tree/dev/src/NuGet.Core/NuGet.Versioning 的 nuget version 版本号 valid 和 compare
-
-## 版本检测
+## 环境检测
 
 ### 适配探测
 
@@ -39,7 +35,7 @@ dotnet tool -h
 dotnet package search -h
 ```
 
-执行命令，不看输出结果，只看 exitcode，如果非零退出说明环境不支持，停止后续操作。
+执行命令，不看输出结果，只看 exitcode，如果非零退出说明环境不支持。
 
 ### 版本查看
 
@@ -63,11 +59,15 @@ dotnet --version
 - 非零退出或解析失败视为无 dotnet 环境
 - 按照 nuget version 标准解析版本号
 
+### 版本号解析
+
+分析 https://github.com/NuGet/NuGet.Client/tree/dev/src/NuGet.Core/NuGet.Versioning 的 nuget version 版本号 valid 和 compare
+
 ### 版本比对
 
 与版本查看相同的截断和解析方式比较大小，不考虑复杂的 dotnet 版本机制。
 
-## 环境限制
+### 环境限制
 
 - 系统：全系统
 - .NET SDK：8.0.200 及以上

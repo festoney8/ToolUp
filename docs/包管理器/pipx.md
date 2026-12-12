@@ -20,7 +20,7 @@
 
 - `PIPX_USE_EMOJI=0` 关闭人类可读输出里的 emoji
 
-## 版本检测
+## 环境检测
 
 ### 版本查看
 
@@ -44,7 +44,7 @@ pipx --version
 
 pipx 版本按 PEP 440 解析后比较大小。
 
-## 环境限制
+### 环境限制
 
 - 系统：全系统
 - pipx：1.16.0 及以上
@@ -91,100 +91,100 @@ pipx list --output json
 
 ```json
 {
-    "pipx_spec_version": "0.1",
-    "venvs": {
-        "cowsay": {
-            "metadata": {
-                "backend": "uv",
-                "environment": "cowsay",
-                "injected_packages": {},
-                "main_package": {
-                    "package": "cowsay",
-                    "package_or_url": "cowsay==5.0",
-                    "package_version": "5.0",
-                    "pinned": false,
-                    "pip_args": [],
-                    "suffix": ""
-                },
-                "python_version": "Python 3.14.10"
-            }
+  "pipx_spec_version": "0.1",
+  "venvs": {
+    "cowsay": {
+      "metadata": {
+        "backend": "uv",
+        "environment": "cowsay",
+        "injected_packages": {},
+        "main_package": {
+          "package": "cowsay",
+          "package_or_url": "cowsay==5.0",
+          "package_version": "5.0",
+          "pinned": false,
+          "pip_args": [],
+          "suffix": ""
         },
-        "flake8": {
-            "metadata": {
-                "backend": "uv",
-                "environment": "flake8",
-                "injected_packages": {},
-                "main_package": {
-                    "package": "flake8",
-                    "package_or_url": "flake8==3.7.7",
-                    "package_version": "3.7.7",
-                    "pinned": true,
-                    "pip_args": [],
-                    "suffix": ""
-                }
-            }
-        },
-        "numpy": {
-            "metadata": {
-                "backend": "uv",
-                "environment": "numpy",
-                "injected_packages": {},
-                "main_package": {
-                    "package": "numpy",
-                    "package_or_url": "numpy",
-                    "package_version": "2.5.5",
-                    "pinned": false,
-                    "pip_args": [],
-                    "suffix": ""
-                }
-            }
-        },
-        "ruff": {
-            "metadata": {
-                "backend": "uv",
-                "environment": "ruff",
-                "injected_packages": {},
-                "main_package": {
-                    "package": "ruff",
-                    "package_or_url": "ruff==0.0.171",
-                    "package_version": "0.0.171",
-                    "pinned": false,
-                    "pip_args": [],
-                    "suffix": ""
-                }
-            }
-        },
-        "tldr": {
-            "metadata": {
-                "backend": "uv",
-                "environment": "tldr",
-                "injected_packages": {},
-                "main_package": {
-                    "package": "tldr",
-                    "package_or_url": "tldr",
-                    "package_version": "3.4.4",
-                    "pinned": false,
-                    "pip_args": [],
-                    "suffix": ""
-                }
-            }
-        },
-        "ty": {
-            "metadata": {
-                "backend": "uv",
-                "environment": "ty",
-                "injected_packages": {},
-                "main_package": {
-                    "package": "ty",
-                    "package_or_url": "ty",
-                    "package_version": "0.0.107",
-                    "pinned": false,
-                    "pip_args": [],
-                    "suffix": ""
-                }
-            }
+        "python_version": "Python 3.14.10"
+      }
+    },
+    "flake8": {
+      "metadata": {
+        "backend": "uv",
+        "environment": "flake8",
+        "injected_packages": {},
+        "main_package": {
+          "package": "flake8",
+          "package_or_url": "flake8==3.7.7",
+          "package_version": "3.7.7",
+          "pinned": true,
+          "pip_args": [],
+          "suffix": ""
         }
+      }
+    },
+    "numpy": {
+      "metadata": {
+        "backend": "uv",
+        "environment": "numpy",
+        "injected_packages": {},
+        "main_package": {
+          "package": "numpy",
+          "package_or_url": "numpy",
+          "package_version": "2.5.5",
+          "pinned": false,
+          "pip_args": [],
+          "suffix": ""
+        }
+      }
+    },
+    "ruff": {
+      "metadata": {
+        "backend": "uv",
+        "environment": "ruff",
+        "injected_packages": {},
+        "main_package": {
+          "package": "ruff",
+          "package_or_url": "ruff==0.0.171",
+          "package_version": "0.0.171",
+          "pinned": false,
+          "pip_args": [],
+          "suffix": ""
+        }
+      }
+    },
+    "tldr": {
+      "metadata": {
+        "backend": "uv",
+        "environment": "tldr",
+        "injected_packages": {},
+        "main_package": {
+          "package": "tldr",
+          "package_or_url": "tldr",
+          "package_version": "3.4.4",
+          "pinned": false,
+          "pip_args": [],
+          "suffix": ""
+        }
+      }
+    },
+    "ty": {
+      "metadata": {
+        "backend": "uv",
+        "environment": "ty",
+        "injected_packages": {},
+        "main_package": {
+          "package": "ty",
+          "package_or_url": "ty",
+          "package_version": "0.0.107",
+          "pinned": false,
+          "pip_args": [],
+          "suffix": ""
+        }
+      }
     }
+  }
 }
 ```
 
@@ -198,9 +198,7 @@ pipx list --outdated --output json
 
 ```json
 {
-  "command": [
-    "list"
-  ],
+  "command": ["list"],
   "data": {
     "packages": [
       {
