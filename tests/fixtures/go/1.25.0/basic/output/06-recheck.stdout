@@ -1,0 +1,51 @@
+{
+	"GoVersion": "go1.25.0",
+	"Path": "golang.org/x/example/hello",
+	"Main": {
+		"Path": "golang.org/x/example/hello",
+		"Version": "v0.0.0-20250915201037-7f05d217867b",
+		"Sum": "h1:+gZE2jOdiscYByu0606Uw8Ldir2Cecd39Vq/3IEasRA="
+	},
+	"Settings": [
+		{
+			"Key": "-buildmode",
+			"Value": "exe"
+		},
+		{
+			"Key": "-compiler",
+			"Value": "gc"
+		},
+		{
+			"Key": "DefaultGODEBUG",
+			"Value": "asynctimerchan=1,containermaxprocs=0,decoratemappings=0,gotestjsonbuildtext=1,gotypesalias=0,httplaxcontentlength=1,httpmuxgo121=1,httpservecontentkeepheaders=1,multipathtcp=0,panicnil=1,randseednop=0,rsa1024min=0,tls10server=1,tls3des=1,tlsmlkem=0,tlsrsakex=1,tlssha1=1,tlsunsafeekm=1,updatemaxprocs=0,winreadlinkvolume=0,winsymlink=0,x509keypairleaf=0,x509negativeserial=1,x509rsacrt=0,x509sha256skid=0,x509usepolicies=0"
+		},
+		{
+			"Key": "CGO_ENABLED",
+			"Value": "1"
+		},
+		{
+			"Key": "CGO_CFLAGS"
+		},
+		{
+			"Key": "CGO_CPPFLAGS"
+		},
+		{
+			"Key": "CGO_CXXFLAGS"
+		},
+		{
+			"Key": "CGO_LDFLAGS"
+		},
+		{
+			"Key": "GOARCH",
+			"Value": "amd64"
+		},
+		{
+			"Key": "GOOS",
+			"Value": "linux"
+		},
+		{
+			"Key": "GOAMD64",
+			"Value": "v1"
+		}
+	]
+}

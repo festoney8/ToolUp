@@ -1,0 +1,17 @@
+{
+  "command": [
+    "upgrade"
+  ],
+  "data": {},
+  "errors": [
+    {
+      "code": "pipx_error",
+      "environment": null,
+      "message": "Package is not installed. Expected to find\n/var/tmp/tu-record-euklrm/tu-z6fuED/pipx/venvs/missing-tool, but it does not\nexist.",
+      "package": null
+    }
+  ],
+  "exit_code": 1,
+  "pipx_result_version": "1",
+  "status": "error"
+}

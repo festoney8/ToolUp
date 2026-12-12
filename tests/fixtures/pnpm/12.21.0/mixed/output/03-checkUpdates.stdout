@@ -1,0 +1,30 @@
+{
+  "yarn": {
+    "current": "1.22.19",
+    "latest": "1.22.22",
+    "wanted": "1.22.19",
+    "isDeprecated": false,
+    "dependencyType": "dependencies"
+  },
+  "@types/ms": {
+    "current": "0.7.34",
+    "latest": "2.1.0",
+    "wanted": "0.7.34",
+    "isDeprecated": false,
+    "dependencyType": "dependencies"
+  },
+  "semver": {
+    "current": "6.3.1",
+    "latest": "7.8.6",
+    "wanted": "6.3.1",
+    "isDeprecated": false,
+    "dependencyType": "dependencies"
+  },
+  "zod": {
+    "current": "3.22.4",
+    "latest": "4.6.7",
+    "wanted": "3.22.4",
+    "isDeprecated": false,
+    "dependencyType": "dependencies"
+  }
+}

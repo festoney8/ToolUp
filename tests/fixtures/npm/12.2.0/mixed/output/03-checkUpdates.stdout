@@ -1,0 +1,30 @@
+{
+  "@types/ms": {
+    "current": "0.7.34",
+    "wanted": "2.1.0",
+    "latest": "2.1.0",
+    "dependent": "global",
+    "location": "/var/tmp/tu-record-euklrm/tu-P3Uz8Z/prefix/lib/node_modules/@types/ms"
+  },
+  "local-tool": {
+    "current": "1.0.0",
+    "wanted": "1.1.4",
+    "latest": "1.1.4",
+    "dependent": "global",
+    "location": "/var/tmp/tu-record-euklrm/tu-P3Uz8Z/prefix/lib/node_modules/local-tool"
+  },
+  "semver": {
+    "current": "6.3.1",
+    "wanted": "7.8.6",
+    "latest": "7.8.6",
+    "dependent": "global",
+    "location": "/var/tmp/tu-record-euklrm/tu-P3Uz8Z/prefix/lib/node_modules/semver"
+  },
+  "yarn": {
+    "current": "1.22.19",
+    "wanted": "1.22.22",
+    "latest": "1.22.22",
+    "dependent": "global",
+    "location": "/var/tmp/tu-record-euklrm/tu-P3Uz8Z/prefix/lib/node_modules/yarn"
+  }
+}

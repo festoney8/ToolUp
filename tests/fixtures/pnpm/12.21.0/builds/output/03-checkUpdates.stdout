@@ -1,0 +1,9 @@
+{
+  "esbuild": {
+    "current": "0.27.0",
+    "latest": "0.28.2",
+    "wanted": "0.27.0",
+    "isDeprecated": false,
+    "dependencyType": "dependencies"
+  }
+}

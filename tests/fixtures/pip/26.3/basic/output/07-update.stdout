@@ -1,0 +1,10 @@
+Requirement already satisfied: pyflakes in /var/tmp/tu-record-euklrm/tu-5py0Jw/venv/lib/python3.13/site-packages (3.2.0)
+Collecting pyflakes
+  Downloading pyflakes-4.1.0-py2.py3-none-any.whl.metadata (3.7 kB)
+Downloading pyflakes-4.1.0-py2.py3-none-any.whl (66 kB)
+Installing collected packages: pyflakes
+  Attempting uninstall: pyflakes
+    Found existing installation: pyflakes 3.2.0
+    Uninstalling pyflakes-3.2.0:
+      Successfully uninstalled pyflakes-3.2.0
+Successfully installed pyflakes-4.1.0

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "manager": "cargo",
+  "version": "1.100.1",
+  "scenario": "index",
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "wsl": true
+  },
+  "node": "v26.13.0",
+  "config": {
+    "useBinstall": false
+  },
+  "packages": [],
+  "setup": [],
+  "commands": [
+    {
+      "id": "01-probe",
+      "operation": "probe",
+      "command": "cargo --version",
+      "executable": "cargo",
+      "args": [
+        "--version"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "CARGO_HOME": "${ROOT}/cargo",
+        "CARGO_TERM_COLOR": "never",
+        "CARGO_TERM_PROGRESS_WHEN": "never",
+        "CARGO_TERM_UNICODE": "false",
+        "CARGO_BUILD_JOBS": "2"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/01-probe.stdout",
+      "stderr": "output/01-probe.stderr"
+    },
+    {
+      "id": "02-probe",
+      "operation": "probe",
+      "command": "cargo binstall -h",
+      "executable": "cargo",
+      "args": [
+        "binstall",
+        "-h"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "CARGO_HOME": "${ROOT}/cargo",
+        "CARGO_TERM_COLOR": "never",
+        "CARGO_TERM_PROGRESS_WHEN": "never",
+        "CARGO_TERM_UNICODE": "false",
+        "CARGO_BUILD_JOBS": "2"
+      },
+      "stdin": "ignore",
+      "exitCode": 101,
+      "signal": null,
+      "error": null,
+      "stdout": "output/02-probe.stdout",
+      "stderr": "output/02-probe.stderr"
+    }
+  ],
+  "requests": [
+    {
+      "operation": "checkUpdates",
+      "method": "GET",
+      "url": "https://index.crates.io/1/a",
+      "status": 200,
+      "body": "output/a.body"
+    },
+    {
+      "operation": "checkUpdates",
+      "method": "GET",
+      "url": "https://index.crates.io/2/rg",
+      "status": 200,
+      "body": "output/rg.body"
+    },
+    {
+      "operation": "checkUpdates",
+      "method": "GET",
+      "url": "https://index.crates.io/3/l/log",
+      "status": 200,
+      "body": "output/log.body"
+    },
+    {
+      "operation": "checkUpdates",
+      "method": "GET",
+      "url": "https://index.crates.io/se/mv/semver",
+      "status": 200,
+      "body": "output/semver.body"
+    },
+    {
+      "operation": "checkUpdates",
+      "method": "GET",
+      "url": "https://index.crates.io/to/ol/toolup-missing-crate-202612",
+      "status": 404,
+      "body": "output/toolup-missing-crate-202612.body"
+    }
+  ]
+}

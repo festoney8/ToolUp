@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "ENOENT",
+    "summary": "ENOENT: no such file or directory, lstat '/var/tmp/tu-record-euklrm/tu-xaV8OS/prefix/lib'",
+    "detail": "This is related to npm not being able to find a file."
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "path": "/var/tmp/tu-record-euklrm/tu-QTvPW1/pnpm/global/v11",
+    "private": true,
+    "dependencies": {
+      "semver": {
+        "from": "semver",
+        "version": "6.3.1",
+        "path": "/var/tmp/tu-record-euklrm/tu-QTvPW1/pnpm/global/v11/b59d7-18f09580a07255cd-0/node_modules/semver"
+      }
+    }
+  }
+]

@@ -1,0 +1,15 @@
+warning: `/var/tmp/tu-record-euklrm/tu-tvMHIL/cargo/config` is deprecated in favor of `config.toml`
+  |
+  = help: if you need to support cargo 1.38 or earlier, you can symlink `config` to `config.toml`
+warning: `/var/tmp/tu-record-euklrm/tu-tvMHIL/cargo/config` is deprecated in favor of `config.toml`
+  |
+  = help: if you need to support cargo 1.38 or earlier, you can symlink `config` to `config.toml`
+   Unpacking toolup-fixture v1.1.0 (registry `/var/tmp/tu-record-euklrm/tu-tvMHIL/registry`)
+warning: no Cargo.lock file published in toolup-fixture v1.1.0
+  Installing toolup-fixture v1.1.0
+   Compiling toolup-fixture v1.1.0
+    Finished `release` profile [unoptimized] target(s) in 0.14s
+   Replacing /var/tmp/tu-record-euklrm/tu-tvMHIL/cargo/bin/one
+   Replacing /var/tmp/tu-record-euklrm/tu-tvMHIL/cargo/bin/two
+    Replaced package `toolup-fixture v1.0.0` with `toolup-fixture v1.1.0` (executables `one`, `two`)
+warning: be sure to add `/var/tmp/tu-record-euklrm/tu-tvMHIL/cargo/bin` to your PATH to be able to run the installed binaries

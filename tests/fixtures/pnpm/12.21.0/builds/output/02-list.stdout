@@ -1,0 +1,13 @@
+[
+  {
+    "path": "/var/tmp/tu-record-euklrm/tu-4XSpRo/pnpm/global/v11",
+    "private": true,
+    "dependencies": {
+      "esbuild": {
+        "from": "esbuild",
+        "version": "0.27.0",
+        "path": "/var/tmp/tu-record-euklrm/tu-4XSpRo/pnpm/global/v11/b8c7f-18f0959acefa9310-0/node_modules/esbuild"
+      }
+    }
+  }
+]

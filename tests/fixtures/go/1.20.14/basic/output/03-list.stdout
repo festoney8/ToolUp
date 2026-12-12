@@ -1,0 +1,13 @@
+/var/tmp/tu-record-euklrm/tu-OekYUU/gopath/bin/hello: go1.20.14
+	path	golang.org/x/example/hello
+	mod	golang.org/x/example	v0.0.0-20220412213650-2e68773dfca0	h1:ygD+9PaH9IfzZUF131IxmiXGkxzuN/pphDjzh2LY8N8=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

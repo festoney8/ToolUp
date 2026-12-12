@@ -60,6 +60,7 @@ npm update -g <PACKAGE>
 
 ### 升级结果
 
+- 重要信息可能出现在 stdout 或 stderr 中
 - 非零退出是升级失败
 - 出现 `npm error` / `ERR!` 是失败
 - exitcode = 0 并且 npm 12+ 时，如果用户没有允许生命周期脚本构建，出现关键词 `npm warn install-scripts` 表示安装完成但出现了拦截，要提示用户手动解决生命周期脚本问题。npm < 12 则不需要提示。

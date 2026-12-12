@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "manager": "go",
+  "version": "1.24.0",
+  "scenario": "mixed",
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "wsl": true
+  },
+  "node": "v26.13.0",
+  "config": {
+    "autoToolchain": false
+  },
+  "packages": [
+    "golang.org/x/example/hello@v0.0.0-20220412213650-2e68773dfca0"
+  ],
+  "setup": [
+    "go install golang.org/x/example/hello@v0.0.0-20220412213650-2e68773dfca0",
+    "go build -o ${ROOT}/gopath/bin/dev ${ROOT}/main.go",
+    "go -C ${ROOT}/dev build -o ${ROOT}/gopath/bin/local ."
+  ],
+  "commands": [
+    {
+      "id": "01-probe",
+      "operation": "probe",
+      "command": "go env GOVERSION",
+      "executable": "go",
+      "args": [
+        "env",
+        "GOVERSION"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "GOFLAGS": "-modcacherw",
+        "GOPATH": "${ROOT}/gopath",
+        "GOENV": "off",
+        "GOCACHE": "${ROOT}/build",
+        "GOTOOLCHAIN": "local",
+        "GOMAXPROCS": "3"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/01-probe.stdout",
+      "stderr": "output/01-probe.stderr"
+    },
+    {
+      "id": "02-list",
+      "operation": "list",
+      "command": "go env GOBIN",
+      "executable": "go",
+      "args": [
+        "env",
+        "GOBIN"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "GOFLAGS": "-modcacherw",
+        "GOPATH": "${ROOT}/gopath",
+        "GOENV": "off",
+        "GOCACHE": "${ROOT}/build",
+        "GOTOOLCHAIN": "local",
+        "GOMAXPROCS": "3"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/02-list.stdout",
+      "stderr": "output/02-list.stderr"
+    },
+    {
+      "id": "03-list",
+      "operation": "list",
+      "command": "go env GOPATH",
+      "executable": "go",
+      "args": [
+        "env",
+        "GOPATH"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "GOFLAGS": "-modcacherw",
+        "GOPATH": "${ROOT}/gopath",
+        "GOENV": "off",
+        "GOCACHE": "${ROOT}/build",
+        "GOTOOLCHAIN": "local",
+        "GOMAXPROCS": "3"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/03-list.stdout",
+      "stderr": "output/03-list.stderr"
+    },
+    {
+      "id": "04-list",
+      "operation": "list",
+      "command": "go version -m ${ROOT}/gopath/bin/dev",
+      "executable": "go",
+      "args": [
+        "version",
+        "-m",
+        "${ROOT}/gopath/bin/dev"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "GOFLAGS": "-modcacherw",
+        "GOPATH": "${ROOT}/gopath",
+        "GOENV": "off",
+        "GOCACHE": "${ROOT}/build",
+        "GOTOOLCHAIN": "local",
+        "GOMAXPROCS": "3"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/04-list.stdout",
+      "stderr": "output/04-list.stderr"
+    },
+    {
+      "id": "05-list",
+      "operation": "list",
+      "command": "go version -m ${ROOT}/gopath/bin/hello",
+      "executable": "go",
+      "args": [
+        "version",
+        "-m",
+        "${ROOT}/gopath/bin/hello"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "GOFLAGS": "-modcacherw",
+        "GOPATH": "${ROOT}/gopath",
+        "GOENV": "off",
+        "GOCACHE": "${ROOT}/build",
+        "GOTOOLCHAIN": "local",
+        "GOMAXPROCS": "3"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/05-list.stdout",
+      "stderr": "output/05-list.stderr"
+    },
+    {
+      "id": "06-list",
+      "operation": "list",
+      "command": "go version -m ${ROOT}/gopath/bin/local",
+      "executable": "go",
+      "args": [
+        "version",
+        "-m",
+        "${ROOT}/gopath/bin/local"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "GOFLAGS": "-modcacherw",
+        "GOPATH": "${ROOT}/gopath",
+        "GOENV": "off",
+        "GOCACHE": "${ROOT}/build",
+        "GOTOOLCHAIN": "local",
+        "GOMAXPROCS": "3"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/06-list.stdout",
+      "stderr": "output/06-list.stderr"
+    },
+    {
+      "id": "07-list",
+      "operation": "list",
+      "command": "go version -m ${ROOT}/gopath/bin/other",
+      "executable": "go",
+      "args": [
+        "version",
+        "-m",
+        "${ROOT}/gopath/bin/other"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "GOFLAGS": "-modcacherw",
+        "GOPATH": "${ROOT}/gopath",
+        "GOENV": "off",
+        "GOCACHE": "${ROOT}/build",
+        "GOTOOLCHAIN": "local",
+        "GOMAXPROCS": "3"
+      },
+      "stdin": "ignore",
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "stdout": "output/07-list.stdout",
+      "stderr": "output/07-list.stderr"
+    },
+    {
+      "id": "08-checkUpdates",
+      "operation": "checkUpdates",
+      "command": "go list -m -json golang.org/x/example@latest",
+      "executable": "go",
+      "args": [
+        "list",
+        "-m",
+        "-json",
+        "golang.org/x/example@latest"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "GOFLAGS": "-modcacherw",
+        "GOPATH": "${ROOT}/gopath",
+        "GOENV": "off",
+        "GOCACHE": "${ROOT}/build",
+        "GOTOOLCHAIN": "local",
+        "GOMAXPROCS": "3"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/08-checkUpdates.stdout",
+      "stderr": "output/08-checkUpdates.stderr"
+    }
+  ],
+  "files": [
+    "dev",
+    "hello",
+    "local",
+    "other"
+  ]
+}

@@ -1,0 +1,6 @@
+error: no such command: `binstall`
+
+help: a command with a similar name exists: `install`
+
+help: view all installed commands with `cargo --list`
+help: find a package to install `binstall` with `cargo search cargo-binstall`

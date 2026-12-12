@@ -1,0 +1,8 @@
+{
+	"Path": "golang.org/x/tools",
+	"Version": "v0.54.0",
+	"Query": "latest",
+	"Time": "2026-12-09T23:22:27Z",
+	"GoMod": "/var/tmp/tu-record-euklrm/tu-mVeAum/gopath/pkg/mod/cache/download/golang.org/x/tools/@v/v0.54.0.mod",
+	"GoVersion": "1.26.0"
+}

@@ -1,0 +1,8 @@
+npm error code ENOENT
+npm error syscall lstat
+npm error path /var/tmp/tu-record-euklrm/tu-xaV8OS/prefix/lib
+npm error errno -2
+npm error enoent ENOENT: no such file or directory, lstat '/var/tmp/tu-record-euklrm/tu-xaV8OS/prefix/lib'
+npm error enoent This is related to npm not being able to find a file.
+npm error enoent
+npm error A complete log of this run can be found in: /var/tmp/tu-record-euklrm/tu-xaV8OS/home/.npm/_logs/2026-12-12T18_43_10_135Z-debug-0.log

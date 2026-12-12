@@ -1,0 +1,9 @@
+{
+  "name": "lib",
+  "dependencies": {
+    "esbuild": {
+      "version": "0.28.2",
+      "overridden": false
+    }
+  }
+}

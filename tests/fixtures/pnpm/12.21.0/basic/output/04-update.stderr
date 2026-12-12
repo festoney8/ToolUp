@@ -1,0 +1,9 @@
+{"time":1797100630565,"hostname":"PC","pid":743709,"name":"pnpm:scope","level":"debug","selected":1,"workspacePrefix":"/var/tmp/tu-record-euklrm/tu-C4my5e/pnpm/global/v11/b591d-18f0958085d65267-0"}
+{"time":1797100630565,"hostname":"PC","pid":743709,"name":"pnpm:context","level":"debug","currentLockfileExists":false,"storeDir":"/var/tmp/tu-record-euklrm/tu-C4my5e/pnpm/store/v11","virtualStoreDir":"/var/tmp/tu-record-euklrm/tu-C4my5e/pnpm/store/v11/links"}
+{"time":1797100630565,"hostname":"PC","pid":743709,"name":"pnpm:stage","level":"debug","prefix":"/var/tmp/tu-record-euklrm/tu-C4my5e/pnpm/global/v11/b591d-18f0958085d65267-0","stage":"importing_started"}
+{"time":1797100630566,"hostname":"PC","pid":743709,"name":"pnpm:stage","level":"debug","prefix":"/var/tmp/tu-record-euklrm/tu-C4my5e/pnpm/global/v11/b591d-18f0958085d65267-0","stage":"resolution_started"}
+{"time":1797100630568,"hostname":"PC","pid":743709,"name":"pnpm:stage","level":"debug","prefix":"/var/tmp/tu-record-euklrm/tu-C4my5e/pnpm/global/v11/b591d-18f0958085d65267-0","stage":"resolution_done"}
+{"time":1797100630570,"hostname":"PC","pid":743709,"name":"pnpm:stage","level":"debug","prefix":"/var/tmp/tu-record-euklrm/tu-C4my5e/pnpm/global/v11/b591d-18f0958085d65267-0","stage":"importing_done"}
+{"time":1797100630575,"hostname":"PC","pid":743709,"name":"pnpm","level":"info","message":"Already up to date","prefix":""}
+{"time":1797100630575,"hostname":"PC","pid":743709,"name":"pnpm:summary","level":"debug","prefix":"/var/tmp/tu-record-euklrm/tu-C4my5e/pnpm/global/v11"}
+{"time":1797100630575,"hostname":"PC","pid":743709,"name":"pnpm:execution-time","level":"debug","startedAt":1797100630553,"endedAt":1797100630575}

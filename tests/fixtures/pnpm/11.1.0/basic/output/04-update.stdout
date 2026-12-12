@@ -1,0 +1,21 @@
+{"time":1797100632571,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:scope","selected":1}
+{"time":1797100632592,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:package-manifest","initial":{},"prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe"}
+{"time":1797100632595,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:context","currentLockfileExists":false,"storeDir":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/store/v11","virtualStoreDir":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/store/v11/links"}
+{"time":1797100632598,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:stage","prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe","stage":"resolution_started"}
+{"time":1797100632610,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:_dependency_resolved","resolution":"semver@6.3.1","wanted":{"dependentId":".","name":"semver","rawSpec":"6.3.1"}}
+{"time":1797100632610,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:progress","packageId":"semver@6.3.1","requester":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe","status":"resolved"}
+{"time":1797100632618,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:package-manifest","prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe","updated":{"dependencies":{"semver":"6.3.1"}}}
+{"time":1797100632618,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:package-manifest","prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe","updated":{"dependencies":{"semver":"6.3.1"}}}
+{"time":1797100632624,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:stage","prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe","stage":"resolution_done"}
+{"time":1797100632627,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:stats","prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe","removed":0}
+{"time":1797100632627,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:stage","prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe","stage":"importing_started"}
+{"time":1797100632628,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:stats","added":1,"prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe"}
+{"time":1797100632687,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:progress","packageId":"semver@6.3.1","requester":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe","status":"found_in_store"}
+{"time":1797100632705,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:stage","prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe","stage":"importing_done"}
+{"time":1797100632710,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:link","target":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/store/v11/links/@/semver/6.3.1/ddf858b6be85c3058dcfc583f7e02a9ca04df3f3e14c40cf1bc951e5c0d70bde/node_modules/semver","link":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe/node_modules/semver"}
+{"time":1797100632712,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:root","added":{"dependencyType":"prod","id":"semver@6.3.1","latest":"7.8.6","name":"semver","realName":"semver","version":"6.3.1"},"prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe"}
+{"time":1797100632733,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:lockfile","message":"`pnpm-lock.yaml` differs from `node_modules/.pnpm/lock.yaml`","prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe"}
+{"time":1797100632745,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:summary","prefix":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/global/v11/b5bae-1a26b8b79fe"}
+{"time":1797100632745,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:ignored-scripts","packageNames":[]}
+{"time":1797100632767,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:removal","message":"/var/tmp/tu-record-euklrm/tu-sCTHyp/pnpm/bin/semver"}
+{"time":1797100632779,"hostname":"PC","pid":744366,"level":"debug","name":"pnpm:execution-time","startedAt":1797100632049,"endedAt":1797100632779}

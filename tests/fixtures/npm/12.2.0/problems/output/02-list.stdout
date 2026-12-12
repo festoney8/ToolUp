@@ -1,0 +1,22 @@
+{
+  "name": "lib",
+  "dependencies": {
+    "broken": {
+      "version": "1.0.0",
+      "overridden": false
+    },
+    "dangling": {
+      "overridden": false
+    },
+    "invalid": {
+      "overridden": false
+    },
+    "semver": {
+      "version": "6.3.1",
+      "overridden": false
+    },
+    "unversioned": {
+      "overridden": false
+    }
+  }
+}

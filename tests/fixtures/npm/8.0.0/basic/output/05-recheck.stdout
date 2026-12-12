@@ -1,0 +1,8 @@
+{
+  "name": "lib",
+  "dependencies": {
+    "semver": {
+      "version": "7.8.6"
+    }
+  }
+}

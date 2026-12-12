@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "manager": "bun",
+  "version": "1.4.5",
+  "scenario": "range-restricted-trusted",
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "wsl": true
+  },
+  "node": "v26.13.0",
+  "config": {
+    "ignoreVersionRange": false,
+    "trustLifecycleScripts": true
+  },
+  "packages": [
+    "esbuild@0.27.0"
+  ],
+  "setup": [
+    "bun add -g esbuild@0.27.0"
+  ],
+  "commands": [
+    {
+      "id": "01-probe",
+      "operation": "probe",
+      "command": "bun --version",
+      "executable": "bun",
+      "args": [
+        "--version"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "BUN_INSTALL": "${ROOT}/bun",
+        "CI": "1",
+        "NO_COLOR": "1",
+        "DO_NOT_TRACK": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/01-probe.stdout",
+      "stderr": "output/01-probe.stderr"
+    },
+    {
+      "id": "02-list",
+      "operation": "list",
+      "command": "bun pm ls -g",
+      "executable": "bun",
+      "args": [
+        "pm",
+        "ls",
+        "-g"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "BUN_INSTALL": "${ROOT}/bun",
+        "CI": "1",
+        "NO_COLOR": "1",
+        "DO_NOT_TRACK": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/02-list.stdout",
+      "stderr": "output/02-list.stderr"
+    },
+    {
+      "id": "03-checkUpdates",
+      "operation": "checkUpdates",
+      "command": "bun outdated -g",
+      "executable": "bun",
+      "args": [
+        "outdated",
+        "-g"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "BUN_INSTALL": "${ROOT}/bun",
+        "CI": "1",
+        "NO_COLOR": "1",
+        "DO_NOT_TRACK": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/03-checkUpdates.stdout",
+      "stderr": "output/03-checkUpdates.stderr"
+    },
+    {
+      "id": "04-update",
+      "operation": "update",
+      "command": "bun update -g --trust esbuild",
+      "executable": "bun",
+      "args": [
+        "update",
+        "-g",
+        "--trust",
+        "esbuild"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "BUN_INSTALL": "${ROOT}/bun",
+        "CI": "1",
+        "NO_COLOR": "1",
+        "DO_NOT_TRACK": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/04-update.stdout",
+      "stderr": "output/04-update.stderr"
+    },
+    {
+      "id": "05-recheck",
+      "operation": "recheck",
+      "command": "bun pm ls -g",
+      "executable": "bun",
+      "args": [
+        "pm",
+        "ls",
+        "-g"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "BUN_INSTALL": "${ROOT}/bun",
+        "CI": "1",
+        "NO_COLOR": "1",
+        "DO_NOT_TRACK": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/05-recheck.stdout",
+      "stderr": "output/05-recheck.stderr"
+    }
+  ]
+}

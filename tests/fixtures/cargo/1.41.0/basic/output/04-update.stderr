@@ -1,0 +1,8 @@
+   Unpacking toolup-fixture v1.1.0 (registry `/var/tmp/tu-record-euklrm/tu-IcemLz/registry`)
+  Installing toolup-fixture v1.1.0
+   Compiling toolup-fixture v1.1.0
+    Finished release [optimized] target(s) in 0.12s
+   Replacing /var/tmp/tu-record-euklrm/tu-IcemLz/cargo/bin/one
+   Replacing /var/tmp/tu-record-euklrm/tu-IcemLz/cargo/bin/two
+    Replaced package `toolup-fixture v1.0.0` with `toolup-fixture v1.1.0` (executables `one`, `two`)
+warning: be sure to add `/var/tmp/tu-record-euklrm/tu-IcemLz/cargo/bin` to your PATH to be able to run the installed binaries

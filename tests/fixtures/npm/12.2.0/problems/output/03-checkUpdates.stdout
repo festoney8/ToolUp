@@ -1,0 +1,28 @@
+{
+  "broken": {
+    "current": "1.0.0",
+    "wanted": "0.1.13",
+    "latest": "0.1.13",
+    "dependent": "global",
+    "location": "/var/tmp/tu-record-euklrm/tu-hFHmlx/prefix/lib/node_modules/broken"
+  },
+  "dangling": {
+    "wanted": "1.0.0",
+    "latest": "1.0.0",
+    "dependent": "global",
+    "location": "/var/tmp/tu-record-euklrm/tu-hFHmlx/prefix/lib/node_modules/dangling"
+  },
+  "invalid": {
+    "wanted": "0.0.5",
+    "latest": "0.0.5",
+    "dependent": "global",
+    "location": "/var/tmp/tu-record-euklrm/tu-hFHmlx/prefix/lib/node_modules/invalid"
+  },
+  "semver": {
+    "current": "6.3.1",
+    "wanted": "7.8.6",
+    "latest": "7.8.6",
+    "dependent": "global",
+    "location": "/var/tmp/tu-record-euklrm/tu-hFHmlx/prefix/lib/node_modules/semver"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "upgrade"
+  ],
+  "data": {
+    "packages": [
+      {
+        "backend": "pip",
+        "environment": "cowsay",
+        "injected": false,
+        "interpreter": "Python 3.13.5",
+        "location": "/var/tmp/tu-record-euklrm/tu-tt5LED/pipx/venvs/cowsay",
+        "package": "cowsay",
+        "previous_version": "5.0",
+        "status": "upgraded",
+        "version": "6.1"
+      }
+    ],
+    "skipped": []
+  },
+  "errors": [],
+  "exit_code": 0,
+  "pipx_result_version": "1",
+  "status": "success"
+}

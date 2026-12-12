@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "manager": "uv",
+  "version": "0.13.8",
+  "scenario": "range-ignored",
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "wsl": true
+  },
+  "node": "v26.13.0",
+  "config": {
+    "ignoreVersionRange": true
+  },
+  "packages": [
+    "pygments>=2.18,<2.20"
+  ],
+  "setup": [
+    "uv tool install 'pygments>=2.18,<2.20'"
+  ],
+  "commands": [
+    {
+      "id": "01-probe",
+      "operation": "probe",
+      "command": "uv self version --short",
+      "executable": "uv",
+      "args": [
+        "self",
+        "version",
+        "--short"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "UV_TOOL_DIR": "${ROOT}/tools",
+        "UV_TOOL_BIN_DIR": "${ROOT}/tools-bin",
+        "UV_NO_PROGRESS": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/01-probe.stdout",
+      "stderr": "output/01-probe.stderr"
+    },
+    {
+      "id": "02-list",
+      "operation": "list",
+      "command": "uv tool list --show-version-specifiers",
+      "executable": "uv",
+      "args": [
+        "tool",
+        "list",
+        "--show-version-specifiers"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "UV_TOOL_DIR": "${ROOT}/tools",
+        "UV_TOOL_BIN_DIR": "${ROOT}/tools-bin",
+        "UV_NO_PROGRESS": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/02-list.stdout",
+      "stderr": "output/02-list.stderr"
+    },
+    {
+      "id": "03-checkUpdates",
+      "operation": "checkUpdates",
+      "command": "uv tool list --outdated --show-version-specifiers",
+      "executable": "uv",
+      "args": [
+        "tool",
+        "list",
+        "--outdated",
+        "--show-version-specifiers"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "UV_TOOL_DIR": "${ROOT}/tools",
+        "UV_TOOL_BIN_DIR": "${ROOT}/tools-bin",
+        "UV_NO_PROGRESS": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/03-checkUpdates.stdout",
+      "stderr": "output/03-checkUpdates.stderr"
+    },
+    {
+      "id": "04-update",
+      "operation": "update",
+      "command": "uv tool install --upgrade --no-progress pygments",
+      "executable": "uv",
+      "args": [
+        "tool",
+        "install",
+        "--upgrade",
+        "--no-progress",
+        "pygments"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "UV_TOOL_DIR": "${ROOT}/tools",
+        "UV_TOOL_BIN_DIR": "${ROOT}/tools-bin",
+        "UV_NO_PROGRESS": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/04-update.stdout",
+      "stderr": "output/04-update.stderr"
+    },
+    {
+      "id": "05-recheck",
+      "operation": "recheck",
+      "command": "uv tool list --show-version-specifiers",
+      "executable": "uv",
+      "args": [
+        "tool",
+        "list",
+        "--show-version-specifiers"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "UV_TOOL_DIR": "${ROOT}/tools",
+        "UV_TOOL_BIN_DIR": "${ROOT}/tools-bin",
+        "UV_NO_PROGRESS": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/05-recheck.stdout",
+      "stderr": "output/05-recheck.stderr"
+    }
+  ]
+}

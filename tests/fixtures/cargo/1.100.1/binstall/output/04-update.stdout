@@ -1,0 +1,9 @@
+cargo-binstall:  INFO the current QuickInstall statistics endpoint url="https://cargo-quickinstall-stats-server.fly.dev/record-install"
+Opt in to telemetry? yes/[no] cargo-binstall:  INFO Settings saved path="/var/tmp/tu-record-euklrm/tu-ZXp54J/cargo/binstall.toml"
+cargo-binstall:  INFO resolve: Resolving package: 'ripgrep@=16.0.0'
+cargo-binstall:  WARN The package ripgrep v16.0.0 (x86_64-unknown-linux-gnu, released 2026-11-22) has been downloaded from github.com
+cargo-binstall:  INFO This will install the following binaries:
+cargo-binstall:  INFO   - rg => /var/tmp/tu-record-euklrm/tu-ZXp54J/cargo/bin/rg
+cargo-binstall:  WARN rg is also at /usr/bin/rg, which PATH finds before the one installed to /var/tmp/tu-record-euklrm/tu-ZXp54J/cargo/bin
+Do you wish to continue? [yes]/no cargo-binstall:  INFO Installing binaries...
+cargo-binstall:  INFO Done in 3.451308882s

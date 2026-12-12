@@ -1,0 +1,9 @@
+   Unpacking toolup-fixture v1.1.0 (registry `/var/tmp/tu-record-euklrm/tu-ZXJ5YX/registry`)
+warning: no Cargo.lock file published in toolup-fixture v1.1.0
+  Installing toolup-fixture v1.1.0
+   Compiling toolup-fixture v1.1.0
+    Finished release [optimized] target(s) in 0.16s
+   Replacing /var/tmp/tu-record-euklrm/tu-ZXJ5YX/cargo/bin/one
+   Replacing /var/tmp/tu-record-euklrm/tu-ZXJ5YX/cargo/bin/two
+    Replaced package `toolup-fixture v1.0.0` with `toolup-fixture v1.1.0` (executables `one`, `two`)
+warning: be sure to add `/var/tmp/tu-record-euklrm/tu-ZXJ5YX/cargo/bin` to your PATH to be able to run the installed binaries

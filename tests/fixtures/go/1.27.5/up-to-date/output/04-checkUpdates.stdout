@@ -1,0 +1,9 @@
+{
+	"Path": "golang.org/x/example/hello",
+	"Version": "v0.0.0-20250915201037-7f05d217867b",
+	"Query": "latest",
+	"Time": "2025-09-15T20:10:37Z",
+	"Dir": "/var/tmp/tu-record-euklrm/tu-M5YGjX/gopath/pkg/mod/golang.org/x/example/hello@v0.0.0-20250915201037-7f05d217867b",
+	"GoMod": "/var/tmp/tu-record-euklrm/tu-M5YGjX/gopath/pkg/mod/cache/download/golang.org/x/example/hello/@v/v0.0.0-20250915201037-7f05d217867b.mod",
+	"GoVersion": "1.19"
+}

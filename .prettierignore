@@ -1,3 +1,5 @@
 # Ignore artifacts:
 build
 coverage
+tests/fixtures/**/output/**
+tests/fixtures/**/commands.json

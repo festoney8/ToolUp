@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "manager": "uv",
+  "version": "missing",
+  "scenario": "unavailable",
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "wsl": true
+  },
+  "node": "v26.13.0",
+  "config": {},
+  "packages": [],
+  "setup": [],
+  "commands": [
+    {
+      "id": "01-probe",
+      "operation": "probe",
+      "command": "uv self version --short",
+      "executable": "uv",
+      "args": [
+        "self",
+        "version",
+        "--short"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/empty",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data"
+      },
+      "stdin": "ignore",
+      "exitCode": null,
+      "signal": null,
+      "error": "ENOENT",
+      "stdout": "output/01-probe.stdout",
+      "stderr": "output/01-probe.stderr"
+    }
+  ]
+}

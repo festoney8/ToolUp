@@ -1,0 +1,7 @@
+Resolving dependencies
+Resolved, downloaded and extracted [2]
+Saved lockfile
+
+warn: To run "semver", add the global bin folder to $PATH:
+
+/var/tmp/tu-record-euklrm/tu-J0oe3z/bun/bin

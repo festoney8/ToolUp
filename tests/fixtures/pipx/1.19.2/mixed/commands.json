@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "manager": "pipx",
+  "version": "1.19.2",
+  "scenario": "mixed",
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "wsl": true
+  },
+  "node": "v26.13.0",
+  "config": {},
+  "packages": [
+    "cowsay==5.0",
+    "pyflakes==3.2.0",
+    "flake8==6.1.0",
+    "pygments==2.18.0"
+  ],
+  "setup": [
+    "pipx install cowsay==5.0",
+    "pipx install pyflakes==3.2.0",
+    "pipx pin pyflakes",
+    "pipx install --suffix=-old flake8==6.1.0",
+    "pipx inject cowsay pygments==2.18.0"
+  ],
+  "commands": [
+    {
+      "id": "01-probe",
+      "operation": "probe",
+      "command": "pipx --version",
+      "executable": "pipx",
+      "args": [
+        "--version"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "PIPX_HOME": "${ROOT}/pipx",
+        "PIPX_BIN_DIR": "${ROOT}/apps",
+        "PIPX_USE_EMOJI": "0"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/01-probe.stdout",
+      "stderr": "output/01-probe.stderr"
+    },
+    {
+      "id": "02-list",
+      "operation": "list",
+      "command": "pipx list --output json",
+      "executable": "pipx",
+      "args": [
+        "list",
+        "--output",
+        "json"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "PIPX_HOME": "${ROOT}/pipx",
+        "PIPX_BIN_DIR": "${ROOT}/apps",
+        "PIPX_USE_EMOJI": "0"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/02-list.stdout",
+      "stderr": "output/02-list.stderr"
+    },
+    {
+      "id": "03-checkUpdates",
+      "operation": "checkUpdates",
+      "command": "pipx list --outdated --output json",
+      "executable": "pipx",
+      "args": [
+        "list",
+        "--outdated",
+        "--output",
+        "json"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "PIPX_HOME": "${ROOT}/pipx",
+        "PIPX_BIN_DIR": "${ROOT}/apps",
+        "PIPX_USE_EMOJI": "0"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/03-checkUpdates.stdout",
+      "stderr": "output/03-checkUpdates.stderr"
+    }
+  ]
+}

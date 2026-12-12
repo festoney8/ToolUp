@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "manager": "dotnet",
+  "version": "10.0.404",
+  "scenario": "multi-source",
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "wsl": true
+  },
+  "node": "v26.13.0",
+  "config": {},
+  "packages": [
+    "dotnet-ef@8.0.0"
+  ],
+  "setup": [
+    "dotnet tool install -g dotnet-ef --version 8.0.0"
+  ],
+  "commands": [
+    {
+      "id": "01-probe",
+      "operation": "probe",
+      "command": "dotnet tool -h",
+      "executable": "dotnet",
+      "args": [
+        "tool",
+        "-h"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "DOTNET_ROOT": "/usr/share/dotnet",
+        "DOTNET_CLI_HOME": "${ROOT}/home",
+        "NUGET_PACKAGES": "${ROOT}/nuget",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/01-probe.stdout",
+      "stderr": "output/01-probe.stderr"
+    },
+    {
+      "id": "02-probe",
+      "operation": "probe",
+      "command": "dotnet package search -h",
+      "executable": "dotnet",
+      "args": [
+        "package",
+        "search",
+        "-h"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "DOTNET_ROOT": "/usr/share/dotnet",
+        "DOTNET_CLI_HOME": "${ROOT}/home",
+        "NUGET_PACKAGES": "${ROOT}/nuget",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/02-probe.stdout",
+      "stderr": "output/02-probe.stderr"
+    },
+    {
+      "id": "03-probe",
+      "operation": "probe",
+      "command": "dotnet --version",
+      "executable": "dotnet",
+      "args": [
+        "--version"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "DOTNET_ROOT": "/usr/share/dotnet",
+        "DOTNET_CLI_HOME": "${ROOT}/home",
+        "NUGET_PACKAGES": "${ROOT}/nuget",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/03-probe.stdout",
+      "stderr": "output/03-probe.stderr"
+    },
+    {
+      "id": "04-list",
+      "operation": "list",
+      "command": "dotnet tool list -g --format json",
+      "executable": "dotnet",
+      "args": [
+        "tool",
+        "list",
+        "-g",
+        "--format",
+        "json"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "DOTNET_ROOT": "/usr/share/dotnet",
+        "DOTNET_CLI_HOME": "${ROOT}/home",
+        "NUGET_PACKAGES": "${ROOT}/nuget",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/04-list.stdout",
+      "stderr": "output/04-list.stderr"
+    },
+    {
+      "id": "05-checkUpdates",
+      "operation": "checkUpdates",
+      "command": "dotnet package search dotnet-ef --exact-match --format json",
+      "executable": "dotnet",
+      "args": [
+        "package",
+        "search",
+        "dotnet-ef",
+        "--exact-match",
+        "--format",
+        "json"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "DOTNET_ROOT": "/usr/share/dotnet",
+        "DOTNET_CLI_HOME": "${ROOT}/home",
+        "NUGET_PACKAGES": "${ROOT}/nuget",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/05-checkUpdates.stdout",
+      "stderr": "output/05-checkUpdates.stderr"
+    }
+  ]
+}

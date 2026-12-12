@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "manager": "pnpm",
+  "version": "10.30.0",
+  "scenario": "unsupported-version",
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "wsl": true
+  },
+  "node": "v26.13.0",
+  "config": {},
+  "packages": [],
+  "setup": [],
+  "commands": [
+    {
+      "id": "01-probe",
+      "operation": "probe",
+      "command": "pnpm --version",
+      "executable": "pnpm",
+      "args": [
+        "--version"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/pnpm/bin:${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "PNPM_HOME": "${ROOT}/pnpm",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/01-probe.stdout",
+      "stderr": "output/01-probe.stderr"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "manager": "dotnet",
+  "version": "10.0.404",
+  "scenario": "multi-command",
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "wsl": true
+  },
+  "node": "v26.13.0",
+  "config": {},
+  "packages": [],
+  "setup": [
+    "dotnet pack ${ROOT}/src -o ${ROOT}/feed",
+    "unzip ${ROOT}/feed/ToolUp.Demo.1.0.0.nupkg -d ${ROOT}/package",
+    "python3 -c 'import shutil,sys; shutil.make_archive(sys.argv[1], \"zip\", sys.argv[2]); shutil.move(sys.argv[1]+\".zip\", sys.argv[1])' ${ROOT}/feed/ToolUp.Demo.1.0.0.nupkg ${ROOT}/package"
+  ],
+  "commands": [
+    {
+      "id": "01-probe",
+      "operation": "probe",
+      "command": "dotnet tool -h",
+      "executable": "dotnet",
+      "args": [
+        "tool",
+        "-h"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "DOTNET_ROOT": "/usr/share/dotnet",
+        "DOTNET_CLI_HOME": "${ROOT}/home",
+        "NUGET_PACKAGES": "${ROOT}/nuget",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/01-probe.stdout",
+      "stderr": "output/01-probe.stderr"
+    },
+    {
+      "id": "02-probe",
+      "operation": "probe",
+      "command": "dotnet package search -h",
+      "executable": "dotnet",
+      "args": [
+        "package",
+        "search",
+        "-h"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "DOTNET_ROOT": "/usr/share/dotnet",
+        "DOTNET_CLI_HOME": "${ROOT}/home",
+        "NUGET_PACKAGES": "${ROOT}/nuget",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/02-probe.stdout",
+      "stderr": "output/02-probe.stderr"
+    },
+    {
+      "id": "03-probe",
+      "operation": "probe",
+      "command": "dotnet --version",
+      "executable": "dotnet",
+      "args": [
+        "--version"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "DOTNET_ROOT": "/usr/share/dotnet",
+        "DOTNET_CLI_HOME": "${ROOT}/home",
+        "NUGET_PACKAGES": "${ROOT}/nuget",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/03-probe.stdout",
+      "stderr": "output/03-probe.stderr"
+    },
+    {
+      "id": "04-update",
+      "operation": "update",
+      "command": "dotnet tool update --ignore-failed-sources -g ToolUp.Demo",
+      "executable": "dotnet",
+      "args": [
+        "tool",
+        "update",
+        "--ignore-failed-sources",
+        "-g",
+        "ToolUp.Demo"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "DOTNET_ROOT": "/usr/share/dotnet",
+        "DOTNET_CLI_HOME": "${ROOT}/home",
+        "NUGET_PACKAGES": "${ROOT}/nuget",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "stdout": "output/04-update.stdout",
+      "stderr": "output/04-update.stderr"
+    },
+    {
+      "id": "05-recheck",
+      "operation": "recheck",
+      "command": "dotnet tool list -g --format json",
+      "executable": "dotnet",
+      "args": [
+        "tool",
+        "list",
+        "-g",
+        "--format",
+        "json"
+      ],
+      "cwd": "${ROOT}/work",
+      "env": {
+        "HOME": "${ROOT}/home",
+        "TMPDIR": "${ROOT}/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "${ROOT}/bin:/usr/bin:/bin",
+        "XDG_CONFIG_HOME": "${ROOT}/config",
+        "XDG_CACHE_HOME": "${ROOT}/cache",
+        "XDG_DATA_HOME": "${ROOT}/data",
+        "DOTNET_ROOT": "/usr/share/dotnet",
+        "DOTNET_CLI_HOME": "${ROOT}/home",
+        "NUGET_PACKAGES": "${ROOT}/nuget",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_CLI_UI_LANGUAGE": "en",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "NO_COLOR": "1"
+      },
+      "stdin": "ignore",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "output/05-recheck.stdout",
+      "stderr": "output/05-recheck.stderr"
+    }
+  ]
+}

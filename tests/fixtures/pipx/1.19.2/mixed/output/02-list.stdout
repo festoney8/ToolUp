@@ -1,0 +1,199 @@
+{
+    "pipx_spec_version": "0.1",
+    "venvs": {
+        "cowsay": {
+            "metadata": {
+                "backend": "pip",
+                "environment": "cowsay",
+                "exposure_enabled": true,
+                "injected_packages": {
+                    "pygments": {
+                        "app_paths": [
+                            {
+                                "__Path__": "/var/tmp/tu-record-euklrm/tu-yCzC4F/pipx/venvs/cowsay/bin/pygmentize",
+                                "__type__": "Path"
+                            }
+                        ],
+                        "app_paths_of_dependencies": {},
+                        "apps": [
+                            "pygmentize"
+                        ],
+                        "apps_of_dependencies": [],
+                        "completion_paths": [],
+                        "completion_paths_of_dependencies": {},
+                        "completions": [],
+                        "completions_of_dependencies": [],
+                        "cooldown_days": null,
+                        "expected_apps": [],
+                        "include_apps": false,
+                        "include_dependencies": false,
+                        "include_resources_from": [],
+                        "lock_file": null,
+                        "man_pages": [],
+                        "man_pages_of_dependencies": [],
+                        "man_paths": [],
+                        "man_paths_of_dependencies": {},
+                        "package": "pygments",
+                        "package_or_url": "pygments==2.18.0",
+                        "package_version": "2.18.0",
+                        "pinned": false,
+                        "pip_args": [],
+                        "suffix": ""
+                    }
+                },
+                "main_package": {
+                    "app_paths": [
+                        {
+                            "__Path__": "/var/tmp/tu-record-euklrm/tu-yCzC4F/pipx/venvs/cowsay/bin/cowsay",
+                            "__type__": "Path"
+                        }
+                    ],
+                    "app_paths_of_dependencies": {},
+                    "apps": [
+                        "cowsay"
+                    ],
+                    "apps_of_dependencies": [],
+                    "completion_paths": [],
+                    "completion_paths_of_dependencies": {},
+                    "completions": [],
+                    "completions_of_dependencies": [],
+                    "cooldown_days": null,
+                    "expected_apps": [],
+                    "include_apps": true,
+                    "include_dependencies": false,
+                    "include_resources_from": [],
+                    "lock_file": null,
+                    "man_pages": [],
+                    "man_pages_of_dependencies": [],
+                    "man_paths": [],
+                    "man_paths_of_dependencies": {},
+                    "package": "cowsay",
+                    "package_or_url": "cowsay==5.0",
+                    "package_version": "5.0",
+                    "pinned": false,
+                    "pip_args": [],
+                    "suffix": ""
+                },
+                "pipx_metadata_version": "0.12",
+                "python_version": "Python 3.13.5",
+                "source_interpreter": {
+                    "__Path__": "/usr/bin/python3.13",
+                    "__type__": "Path"
+                },
+                "venv_args": []
+            }
+        },
+        "flake8-old": {
+            "metadata": {
+                "backend": "pip",
+                "environment": "flake8-old",
+                "exposure_enabled": true,
+                "injected_packages": {},
+                "main_package": {
+                    "app_paths": [
+                        {
+                            "__Path__": "/var/tmp/tu-record-euklrm/tu-yCzC4F/pipx/venvs/flake8-old/bin/flake8",
+                            "__type__": "Path"
+                        }
+                    ],
+                    "app_paths_of_dependencies": {
+                        "pycodestyle": [
+                            {
+                                "__Path__": "/var/tmp/tu-record-euklrm/tu-yCzC4F/pipx/venvs/flake8-old/bin/pycodestyle",
+                                "__type__": "Path"
+                            }
+                        ],
+                        "pyflakes": [
+                            {
+                                "__Path__": "/var/tmp/tu-record-euklrm/tu-yCzC4F/pipx/venvs/flake8-old/bin/pyflakes",
+                                "__type__": "Path"
+                            }
+                        ]
+                    },
+                    "apps": [
+                        "flake8"
+                    ],
+                    "apps_of_dependencies": [
+                        "pycodestyle",
+                        "pyflakes"
+                    ],
+                    "completion_paths": [],
+                    "completion_paths_of_dependencies": {},
+                    "completions": [],
+                    "completions_of_dependencies": [],
+                    "cooldown_days": null,
+                    "expected_apps": [],
+                    "include_apps": true,
+                    "include_dependencies": false,
+                    "include_resources_from": [],
+                    "lock_file": null,
+                    "man_pages": [],
+                    "man_pages_of_dependencies": [],
+                    "man_paths": [],
+                    "man_paths_of_dependencies": {},
+                    "package": "flake8",
+                    "package_or_url": "flake8==6.1.0",
+                    "package_version": "6.1.0",
+                    "pinned": false,
+                    "pip_args": [],
+                    "suffix": "-old"
+                },
+                "pipx_metadata_version": "0.12",
+                "python_version": "Python 3.13.5",
+                "source_interpreter": {
+                    "__Path__": "/usr/bin/python3.13",
+                    "__type__": "Path"
+                },
+                "venv_args": []
+            }
+        },
+        "pyflakes": {
+            "metadata": {
+                "backend": "pip",
+                "environment": "pyflakes",
+                "exposure_enabled": true,
+                "injected_packages": {},
+                "main_package": {
+                    "app_paths": [
+                        {
+                            "__Path__": "/var/tmp/tu-record-euklrm/tu-yCzC4F/pipx/venvs/pyflakes/bin/pyflakes",
+                            "__type__": "Path"
+                        }
+                    ],
+                    "app_paths_of_dependencies": {},
+                    "apps": [
+                        "pyflakes"
+                    ],
+                    "apps_of_dependencies": [],
+                    "completion_paths": [],
+                    "completion_paths_of_dependencies": {},
+                    "completions": [],
+                    "completions_of_dependencies": [],
+                    "cooldown_days": null,
+                    "expected_apps": [],
+                    "include_apps": true,
+                    "include_dependencies": false,
+                    "include_resources_from": [],
+                    "lock_file": null,
+                    "man_pages": [],
+                    "man_pages_of_dependencies": [],
+                    "man_paths": [],
+                    "man_paths_of_dependencies": {},
+                    "package": "pyflakes",
+                    "package_or_url": "pyflakes==3.2.0",
+                    "package_version": "3.2.0",
+                    "pinned": true,
+                    "pip_args": [],
+                    "suffix": ""
+                },
+                "pipx_metadata_version": "0.12",
+                "python_version": "Python 3.13.5",
+                "source_interpreter": {
+                    "__Path__": "/usr/bin/python3.13",
+                    "__type__": "Path"
+                },
+                "venv_args": []
+            }
+        }
+    }
+}
