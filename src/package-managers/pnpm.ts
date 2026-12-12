@@ -1,5 +1,5 @@
 import findVersions from 'find-versions'
-import isElevated from 'native-is-elevated'
+import isElevated from 'is-elevated'
 import { z } from 'zod'
 import { version } from '../versions'
 import { jsonOutput, tryJson } from '../utils'
@@ -11,16 +11,20 @@ const dependencies = z.record(z.string(), z.object({ from: z.unknown().optional(
 const outdated = z.record(z.string(), z.object({ current: z.unknown().optional(), latest: z.unknown().optional() }))
 const ignored = z.object({ name: z.literal('pnpm:ignored-scripts'), packageNames: z.array(z.string()).nonempty() })
 
-export function pnpm({ run, config, log }: Context, elevated = isElevated()): Manager {
+export function pnpm({ run, config, log }: Context, elevated?: boolean, platform = process.platform): Manager {
   return {
     name: 'pnpm',
 
     async probe() {
       const text = await probeOutput(run('pnpm', ['--version'], { env }))
       const v = version('semver', findVersions(text ?? '')[0])
+      const blocked =
+        v?.raw.startsWith('12.') &&
+        (platform === 'linux' || platform === 'darwin') &&
+        (elevated ?? (await isElevated()))
       return {
         version: v,
-        supported: !!v && v.compareTo(version('semver', '11.1.0')!) >= 0 && !(elevated && v.raw.startsWith('12.')),
+        supported: !!v && v.compareTo(version('semver', '11.1.0')!) >= 0 && !blocked,
       }
     },
 

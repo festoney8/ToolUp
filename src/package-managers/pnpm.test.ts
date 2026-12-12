@@ -28,9 +28,9 @@ it.each(fixtures('pnpm'))('$version $scenario', async (f) => {
   ctx.done()
 })
 
-it('excludes elevated pnpm 12', async () => {
+it.each(['linux', 'darwin', 'win32'] as const)('checks elevated pnpm 12 on %s', async (platform) => {
   const ctx = replay({ manager: 'pnpm', version: '12.0.0', scenario: 'basic' })
-  expect((await pnpm(ctx, true).probe()).supported).toBe(false)
+  expect((await pnpm(ctx, true, platform).probe()).supported).toBe(platform === 'win32')
 })
 
 it('ignores outdated entries from a different installed version and malformed targets', async () => {
