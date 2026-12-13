@@ -47,7 +47,7 @@ export function bun({ run, config }: Context): Manager {
       const args = ['update', '-g']
       if (config.bun.ignoreVersionRange) args.push('--latest')
       if (config.bun.trustLifecycleScripts) args.push('--trust')
-      const result = await run('bun', [...args, name], { env, stream: true })
+      const result = await run('bun', [...args, name], { env, timeout: 600_000 })
       const text = stripAnsi(result.stdout + '\n' + result.stderr)
       const success = result.exitCode === 0 && !/^error:/m.test(text)
       return { success, manual: success && !config.bun.trustLifecycleScripts && text.includes('Blocked') }

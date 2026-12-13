@@ -8,7 +8,6 @@ import { cleanPath } from '../utils'
 export interface CommandOptions {
   env?: Record<string, string>
   timeout?: number
-  stream?: boolean
 }
 
 export interface Result {
@@ -19,9 +18,7 @@ export interface Result {
 
 export type Run = (file: string, args: string[], options?: CommandOptions) => Promise<Result>
 
-export type Output = (stream: 'stdout' | 'stderr', chunk: string) => void
-
-export function createProcesses(log?: Logger, onOutput?: Output) {
+export function createProcesses(log?: Logger) {
   const controller = new AbortController()
   const { signal } = controller
   const active = new Set<Promise<Result>>()
@@ -32,20 +29,15 @@ export function createProcesses(log?: Logger, onOutput?: Output) {
     try {
       signal.throwIfAborted()
       log?.debug({ file, args, cwd }, 'Running command')
-      const child = execa(file, args, {
+      const result = await execa(file, args, {
         cwd,
         env: { PATH: cleanPath(process.env.PATH ?? ''), ...options.env },
         stdin: 'ignore',
-        timeout: options.timeout ?? (options.stream ? 600_000 : 60_000),
+        timeout: options.timeout ?? 60_000,
         cancelSignal: signal,
         reject: false,
         stripFinalNewline: false,
       })
-      if (options.stream && onOutput) {
-        for (const key of ['stdout', 'stderr'] as const)
-          child[key]?.setEncoding('utf8').on('data', (chunk) => onOutput(key, chunk))
-      }
-      const result = await child
       const { stdout, stderr, exitCode, timedOut, isCanceled } = result
       log?.debug(
         { file, args, stdout, stderr, exitCode, timedOut, isCanceled, signal: result.signal },

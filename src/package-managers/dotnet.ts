@@ -58,11 +58,20 @@ export function dotnet({ run, log, signal }: Context): Manager {
 
     async checkUpdates(list) {
       const updates = []
+      const failures: unknown[] = []
       for (const tool of list) {
         signal?.throwIfAborted()
         const args = ['package', 'search', tool.name, '--exact-match', '--format', 'json']
-        const text = stdout(await run('dotnet', args, { env }))
-        const data = search.parse(jsonOutput(text))
+        let data
+        try {
+          const text = stdout(await run('dotnet', args, { env }))
+          data = search.parse(jsonOutput(text))
+        } catch (err) {
+          signal?.throwIfAborted()
+          failures.push(err)
+          log?.warn({ err, tool: tool.name }, 'NuGet search failed')
+          continue
+        }
         if (data.problems?.length) log?.warn({ problems: data.problems }, 'NuGet search problems')
         let latest = tool.current
         for (const source of data.searchResult) {
@@ -75,6 +84,7 @@ export function dotnet({ run, log, signal }: Context): Manager {
         }
         if (latest !== tool.current) updates.push({ ...tool, latest })
       }
+      if (list.length && failures.length === list.length) throw new AggregateError(failures, 'NuGet searches failed')
       return updates
     },
 
@@ -82,7 +92,7 @@ export function dotnet({ run, log, signal }: Context): Manager {
       if (current.compareTo(latest) >= 0) return { success: false }
       const result = await run('dotnet', ['tool', 'update', '--ignore-failed-sources', '-g', name], {
         env,
-        stream: true,
+        timeout: 600_000,
       })
       return { success: result.exitCode === 0 }
     },

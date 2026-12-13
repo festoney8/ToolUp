@@ -129,7 +129,7 @@ export function go({ run, config, log, signal }: Context, files = executables): 
 
     async update({ name, current, latest }) {
       if (current.compareTo(latest) >= 0) return { success: false }
-      const result = await run('go', ['install', `${name}@latest`], { env: env(), stream: true, timeout: 1_800_000 })
+      const result = await run('go', ['install', `${name}@latest`], { env: env(), timeout: 1_800_000 })
       return { success: result.exitCode === 0 }
     },
   }

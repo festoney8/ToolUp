@@ -47,7 +47,7 @@ export function uv({ run, config }: Context): Manager {
 
     async update({ name }) {
       const args = config.uv.ignoreVersionRange ? ['install', '--upgrade'] : ['upgrade']
-      const result = await run('uv', ['tool', ...args, '--no-progress', name], { env, stream: true })
+      const result = await run('uv', ['tool', ...args, '--no-progress', name], { env, timeout: 600_000 })
       return { success: result.exitCode === 0 }
     },
   }

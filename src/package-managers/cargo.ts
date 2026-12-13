@@ -98,7 +98,6 @@ export function cargo(
         args.push('--locked')
       const result = await run('cargo', [...args, name, '--version', latest.raw], {
         env,
-        stream: true,
         timeout: 1_800_000,
       })
       return { success: result.exitCode === 0 }

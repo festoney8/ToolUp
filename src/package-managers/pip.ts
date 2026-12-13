@@ -92,7 +92,7 @@ export function pip({ run, config }: Context, platform = process.platform): Mana
       if (user) args.push('--user')
       const result = await run(python, [...args, '--upgrade', name], {
         env: managed ? { ...env, PIP_BREAK_SYSTEM_PACKAGES: '1' } : env,
-        stream: true,
+        timeout: 600_000,
       })
       return { success: result.exitCode === 0 }
     },

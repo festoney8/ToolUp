@@ -1,5 +1,6 @@
 import { it, expect } from 'vitest'
 import { fixtures, replay } from '../../tests/replay'
+import { defaultConfig } from '../config'
 import { dotnet } from './dotnet'
 import { version } from '../versions'
 
@@ -60,4 +61,51 @@ it('merges case-insensitive package IDs, ignoring unrelated packages and source 
   expect(list[0]?.id).toBe('dotnet-ef')
   expect((await manager.checkUpdates(list)).map((pkg) => pkg.latest.raw)).toEqual(['8.0.2'])
   ctx.done()
+})
+
+function tool(name: string) {
+  return { name, current: version('nuget', '1.0.0')! }
+}
+
+it('keeps updates before and after failed searches', async () => {
+  const manager = dotnet({
+    config: defaultConfig(),
+    run: async (_, args) => {
+      const id = args[2]
+      if (id === 'timeout') throw new Error('timed out')
+      if (id === 'invalid') return { exitCode: 0, stderr: '', stdout: 'invalid JSON' }
+      const stdout = JSON.stringify({ searchResult: [{ packages: [{ id, version: '2.0.0' }] }] })
+      return { exitCode: 0, stderr: '', stdout }
+    },
+  })
+  const updates = await manager.checkUpdates(['first', 'timeout', 'invalid', 'last'].map(tool))
+  expect(updates.map((item) => item.name)).toEqual(['first', 'last'])
+})
+
+it('counts an empty search as a success and aggregates errors only if every search fails', async () => {
+  const manager = dotnet({
+    config: defaultConfig(),
+    run: async (_, args) =>
+      args[2] === 'empty'
+        ? { exitCode: 0, stderr: '', stdout: '{"searchResult":[]}' }
+        : { exitCode: 1, stderr: `failed ${args[2]}`, stdout: '' },
+  })
+  expect(await manager.checkUpdates([tool('first'), tool('empty')])).toEqual([])
+  await expect(manager.checkUpdates([tool('first'), tool('last')])).rejects.toMatchObject({
+    name: 'AggregateError',
+    errors: [new Error('failed first'), new Error('failed last')],
+  })
+})
+
+it('propagates cancellation during the last search', async () => {
+  const controller = new AbortController()
+  const manager = dotnet({
+    config: defaultConfig(),
+    signal: controller.signal,
+    run: async () => {
+      controller.abort()
+      throw new Error('command stopped')
+    },
+  })
+  await expect(manager.checkUpdates([tool('last')])).rejects.toBe(controller.signal.reason)
 })

@@ -71,7 +71,9 @@ export function replay({ manager, version, scenario }: { manager: string; versio
     expect(file).toBe(record.executable)
     expect(args).toEqual(record.args)
     expect(record.stdin).toBe('ignore')
-    expect(!!options.stream).toBe(record.operation === 'update')
+    if (record.operation === 'update') {
+      expect(options.timeout).toBe(manager === 'go' || manager === 'cargo' ? 1_800_000 : 600_000)
+    }
     if (record.error || record.signal || record.exitCode === null) {
       commands.shift()
       throw Object.assign(new Error(record.error ?? record.signal ?? 'Missing exit code'), {

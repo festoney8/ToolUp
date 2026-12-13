@@ -1,4 +1,3 @@
-import { PassThrough } from 'node:stream'
 import { beforeEach, it, expect, vi } from 'vitest'
 import { existsSync, readdirSync } from 'node:fs'
 import { createProcesses } from './index'
@@ -43,24 +42,12 @@ it('cancels pending commands, waits for cleanup and rejects future work', async 
   await expect(proc.run('example', [])).rejects.toThrow()
 })
 
-it('forwards both streams before completion, retaining the final result', async () => {
-  const output = vi.fn()
-  const proc = createProcesses(undefined, output)
-  const stdout = new PassThrough(),
-    stderr = new PassThrough()
+it('retains both command outputs in the final result with the default query timeout', async () => {
+  const proc = createProcesses()
   const result = { stdout: 'done', stderr: 'warning', exitCode: 0 }
-  const deferred = Promise.withResolvers<typeof result>()
-  execa.mockReturnValueOnce(Object.assign(deferred.promise, { stdout, stderr }))
-  const task = proc.run('example', [], { stream: true })
-  await vi.waitFor(() => expect(stderr.listenerCount('data')).toBe(1))
-  stdout.write('done')
-  stderr.write('warning')
-  expect(output.mock.calls).toEqual([
-    ['stdout', 'done'],
-    ['stderr', 'warning'],
-  ])
-  deferred.resolve(result)
-  await expect(task).resolves.toEqual(result)
+  execa.mockResolvedValueOnce(result)
+  await expect(proc.run('example', [])).resolves.toEqual(result)
+  expect(execa.mock.calls[0]![2].timeout).toBe(60_000)
 })
 
 it('treats timeouts as failures even when output is parseable', async () => {

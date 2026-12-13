@@ -59,7 +59,7 @@ export function pnpm({ run, config, log }: Context, elevated?: boolean, platform
     async update({ name }) {
       const args = ['update', '--reporter=ndjson', '-g']
       if (config.pnpm.ignoreVersionRange) args.push('--latest')
-      const result = await run('pnpm', [...args, name], { env, stream: true })
+      const result = await run('pnpm', [...args, name], { env, timeout: 600_000 })
       const text = result.stdout + '\n' + result.stderr
       const success = result.exitCode === 0 && !/ERR_PNPM_|ERR!/.test(text)
       return { success, manual: success && text.split('\n').some((line) => ignored.safeParse(tryJson(line)).success) }

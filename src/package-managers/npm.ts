@@ -63,7 +63,7 @@ export function npm({ run, config, log }: Context): Manager {
     async update({ name }) {
       const allow = supportsScripts && config.npm.allowLifecycleScripts
       const result = await run('npm', ['update', '-g', name], {
-        stream: true,
+        timeout: 600_000,
         env: allow ? { ...env, npm_config_dangerously_allow_all_scripts: 'true' } : env,
       })
       const text = result.stdout + '\n' + result.stderr

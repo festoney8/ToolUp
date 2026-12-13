@@ -18,7 +18,7 @@ export async function main() {
   const config = defaultConfig()
   const logger = createLogger(config.level)
   const progress = createProgress(interrupt)
-  const processes = createProcesses(logger.log, progress.output)
+  const processes = createProcesses(logger.log)
   const { run, signal } = processes
   let cancellation: Promise<void> | undefined
 

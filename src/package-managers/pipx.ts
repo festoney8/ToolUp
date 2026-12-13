@@ -52,7 +52,7 @@ export function pipx({ run }: Context): Manager {
     },
 
     async update({ name }) {
-      const result = await run('pipx', ['upgrade', name, '--output', 'json'], { env, stream: true })
+      const result = await run('pipx', ['upgrade', name, '--output', 'json'], { env, timeout: 600_000 })
       const { status } = z.object({ status: z.string() }).parse(jsonOutput(result.stdout))
       return { success: status === 'success' }
     },
