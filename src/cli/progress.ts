@@ -19,9 +19,9 @@ export function createProgress(onCancel: () => void) {
   }
 
   function finishUpdate(result: UpdateResult) {
-    if (!result.success) active.error('Failed · Update failed. See the log for details.')
-    else if (result.manual) active.stop(pc.yellow('Completed · Manual action required. Check lifecycle scripts.'))
-    else active.stop('Completed · Update completed.')
+    if (!result.success) active.error('Update failed. See the log for details.')
+    else if (result.manual) active.stop(pc.yellow('Manual action required. Check lifecycle scripts.'))
+    else active.stop('Update completed.')
   }
 
   return {
