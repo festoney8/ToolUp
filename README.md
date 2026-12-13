@@ -8,19 +8,19 @@ ToolUp is an CLI tool for upgrading globally tools from these package managers:
 
 ToolUp automatically detects available environments, checks for new versions, and lets you choose which tools to update.
 
-## Quick start
-
-```shell
-npx toolup
-```
-
 ## Install / upgrade
 
 ```shell
-npm i -g toolup
+npm i -g @festoney8/toolup
 ```
 
 Then run `toolup`.
+
+## Quick start
+
+```shell
+npx @festoney8/toolup
+```
 
 ## Supported package managers
 

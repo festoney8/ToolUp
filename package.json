@@ -1,5 +1,5 @@
 {
-  "name": "toolup",
+  "name": "@festoney8/toolup",
   "version": "1.0.0",
   "description": "Interactive CLI for checking and upgrading global tools across package managers.",
   "license": "MIT",

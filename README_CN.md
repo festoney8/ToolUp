@@ -8,19 +8,19 @@ ToolUp 是一个命令行工具，支持将这些包管理器的全局工具升�
 
 ToolUp 会自动探测环境、检查新版，由你指定要更新的工具。
 
-## 快速运行
-
-```shell
-npx toolup
-```
-
 ## 安装/升级
 
 ```shell
-npm i -g toolup
+npm i -g @festoney8/toolup
 ```
 
 输入命令 `toolup` 即可运行
+
+## 快速运行
+
+```shell
+npx @festoney8/toolup
+```
 
 ## 包管理器支持
 
