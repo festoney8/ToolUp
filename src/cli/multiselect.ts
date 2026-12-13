@@ -2,6 +2,18 @@ import { Prompt, isCancel } from '@clack/core'
 import { symbol } from '@clack/prompts'
 import width from 'fast-string-width'
 import pc from 'picocolors'
+import {
+  bar,
+  barEnd,
+  bullet,
+  downArrow,
+  emptyMark,
+  moveKeys,
+  pointer,
+  selectedMark,
+  separator,
+  upArrow,
+} from './symbols'
 
 export interface Option<T> {
   value: T
@@ -10,7 +22,6 @@ export interface Option<T> {
 }
 
 const pageSize = 12
-const bar = pc.gray('│')
 
 function align(rows: string[][]) {
   const widths: number[] = []
@@ -28,9 +39,8 @@ function align(rows: string[][]) {
 }
 
 function row(label: string, hint: string | undefined, focused: boolean, checked: boolean) {
-  const pointer = focused ? pc.cyan('❯') : ' '
-  const mark = checked ? pc.green('●') : pc.gray('○')
-  return `${bar} ${pointer} ${mark} ${checked ? pc.green(label) : label}${hint ? pc.gray(` (${hint})`) : ''}`
+  const mark = checked ? selectedMark : emptyMark
+  return `${bar} ${focused ? pointer : ' '} ${mark} ${checked ? pc.green(label) : label}${hint ? pc.gray(` (${hint})`) : ''}`
 }
 
 export async function multiselect<T>(message: string, options: Option<T>[], signal: AbortSignal) {
@@ -50,20 +60,20 @@ export async function multiselect<T>(message: string, options: Option<T>[], sign
         const focusAll = cursor === -1
         const lines = [
           title,
-          `${bar}  ${pc.gray('↑↓ or j/k move, space select, enter confirm, ctrl+a select all')}`,
+          `${bar}  ${pc.gray(`${moveKeys} or j/k move, space select, enter confirm, ctrl+a select all`)}`,
           bar,
           row(label(['Select All'], focusAll), `${selected.size}/${count}`, focusAll, selected.size === count),
-          `${bar}   ${pc.gray('─'.repeat(36))}`,
+          `${bar}   ${separator}`,
         ]
-        if (start > 0) lines.push(`${bar}  ${pc.gray(`↑ ${start} more`)}`)
+        if (start > 0) lines.push(`${bar}  ${pc.gray(`${upArrow} ${start} more`)}`)
         const end = Math.min(start + pageSize, count)
         for (let i = start; i < end; i++) {
           const option = options[i]!
           const focused = i === cursor
           lines.push(row(label(option.columns, focused), option.hint, focused, selected.has(option)))
         }
-        if (end < count) lines.push(`${bar}  ${pc.gray(`↓ ${count - end} more`)}`)
-        lines.push(pc.gray('└'))
+        if (end < count) lines.push(`${bar}  ${pc.gray(`${downArrow} ${count - end} more`)}`)
+        lines.push(barEnd)
         return lines.join('\n')
       },
     },
@@ -94,7 +104,7 @@ export async function multiselect<T>(message: string, options: Option<T>[], sign
 
   // Print after the prompt closes so even results taller than the terminal are retained.
   const result = options.filter((option) => selected.has(option))
-  for (const option of result) console.log(`${bar}  ${pc.green(`• ${label(option.columns)}`)}`)
+  for (const option of result) console.log(`${bar}  ${pc.green(`${bullet} ${label(option.columns)}`)}`)
   if (!result.length) console.log(`${bar}  ${pc.gray('None')}`)
   return result.map((option) => option.value)
 }

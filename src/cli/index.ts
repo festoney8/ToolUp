@@ -6,6 +6,7 @@ import type { Manager } from '../package-managers/types'
 import { multiselect, type Option } from './multiselect'
 import type { createProgress } from './progress'
 import { settings } from './settings'
+import { bar, middleDot, versionArrow } from './symbols'
 import { showReport, showUpdates } from './table'
 
 interface Session {
@@ -20,7 +21,7 @@ interface Session {
 function checked({ manager, candidates, status, reason }: Check) {
   const prefix = `Check update: ${pc.cyan(manager.name)}`
   if (status === 'failed') log.error(`${prefix} failed. See the log for details.`)
-  else if (status === 'skipped') log.warn(`${prefix} skipped · ${reason}`)
+  else if (status === 'skipped') log.warn(`${prefix} skipped ${middleDot} ${reason}`)
   else log.step(`${prefix} ${pc.green(candidates.length)} ${candidates.length === 1 ? 'update' : 'updates'} found`)
 }
 
@@ -61,7 +62,7 @@ export async function runCli({ config, managers, flow, signal, logPath, progress
 
   const available = scans.filter((scan) => scan.status === 'success' && scan.packages.length)
   if (!available.length) return finish('No package managers with available tools found.')
-  console.log(pc.gray('│'))
+  console.log(bar)
   const selected = await select(
     'Select package managers to manage',
     available.map((scan) => {
@@ -91,7 +92,7 @@ export async function runCli({ config, managers, flow, signal, logPath, progress
     'Select tools to update',
     candidates.map((tool) => ({
       columns: [tool.manager.name, tool.name],
-      hint: `${tool.current.raw} → ${tool.latest.raw}`,
+      hint: `${tool.current.raw} ${versionArrow} ${tool.latest.raw}`,
       value: tool,
     })),
   )
