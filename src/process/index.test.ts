@@ -4,6 +4,7 @@ import { createProcesses } from './index'
 
 const execa = vi.hoisted(() => vi.fn())
 vi.mock('execa', () => ({ execa }))
+vi.mock('which-command', () => ({ whichCommand: async (file: string) => file }))
 beforeEach(() => {
   execa.mockReset()
 })
