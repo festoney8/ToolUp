@@ -84,9 +84,7 @@ export async function multiselect<T>(message: string, options: Option<T>[], sign
     const up = key.name === 'up' || char === 'k'
     const down = key.name === 'down' || char === 'j'
     if (up || down) {
-      cursor += up ? -1 : 1
-      if (cursor < -1) cursor = count - 1
-      if (cursor >= count) cursor = -1
+      cursor = up ? Math.max(-1, cursor - 1) : Math.min(count - 1, cursor + 1)
       if (cursor < start) start = Math.max(0, cursor)
       if (cursor >= start + pageSize) start = cursor - pageSize + 1
     } else if ((key.ctrl && key.name === 'a') || (cursor === -1 && key.name === 'space')) {
