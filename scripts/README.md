@@ -7,7 +7,7 @@
 ## 环境要求
 
 - Linux 或 Windows。
-- Node.js `^22.12.0 || >=24.0.0`。
+- Node.js `^22.0.0 || >=24.0.0`。
 - 已按需安装并加入 `PATH` 的包管理器：npm、pnpm、bun、pip、pipx、uv、go、cargo、dotnet。
 - Windows 下 pip 优先使用 `python -m pip`，不可用时回退到 `py -3 -m pip`。
 - 可访问 npm、PyPI、Go module proxy、crates.io 和 NuGet 的网络环境。

@@ -1,56 +1,67 @@
 {
   "name": "toolup",
-  "module": "index.ts",
+  "version": "1.0.0",
+  "description": "Interactive CLI for checking and upgrading global tools across package managers.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/festoney8/ToolUp.git"
+  },
   "type": "module",
-  "private": true,
+  "bin": {
+    "toolup": "dist/index.js"
+  },
+  "files": [
+    "dist/index.js",
+    "README.zh-CN.md"
+  ],
+  "engines": {
+    "node": "^22.0.0 || >=24.0.0"
+  },
   "scripts": {
     "typecheck": "bun check",
     "prepare": "husky",
     "test": "vitest run",
     "dev": "bun run build && node dist/index.js",
-    "build": "bun build index.ts --outfile dist/index.js --target=node"
+    "build": "bun build index.ts --outfile dist/index.js --target=node",
+    "prepack": "bun run build"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/bun": "latest",
-    "@types/semver": "^7.8.0",
-    "eslint": "^10.16.0",
-    "globals": "^17.15.0",
-    "husky": "^9.1.7",
-    "jiti": "^2.7.0",
-    "lint-staged": "^17.7.0",
-    "prettier": "3.10.2",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0",
-    "vitest": "^5.1.2"
-  },
-  "dependencies": {
     "@clack/core": "1.6.0",
     "@clack/prompts": "^1.9.0",
+    "@eslint/js": "^10.0.1",
     "@renovatebot/pep440": "5",
+    "@types/bun": "latest",
+    "@types/semver": "^7.8.0",
     "ansi-escapes": "^7.3.0",
     "commander": "^15.1.0",
     "env-paths": "^4.0.0",
+    "eslint": "^10.17.0",
     "execa": "^10.2.1",
     "fast-string-width": "3.0.2",
     "find-versions": "^6.0.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
     "is-elevated": "^4.0.0",
     "is-unicode-supported": "^2.1.0",
     "is-wsl": "^3.1.1",
+    "jiti": "^2.7.0",
+    "lint-staged": "^17.7.0",
     "p-limit": "^7.3.3",
     "picocolors": "^1.1.1",
     "pino": "^10.4.0",
+    "prettier": "3.10.2",
     "semver": "^7.8.6",
     "strip-ansi": "^7.2.0",
     "table": "^6.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
     "which-command": "^0.1.0",
     "zod": "^4.6.7"
   },
   "lint-staged": {
     "**/*": "prettier --write --ignore-unknown",
     "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue}": "eslint --fix"
-  },
-  "bin": {
-    "toolup": "dist/index.js"
   }
 }
