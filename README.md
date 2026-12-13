@@ -1,12 +1,16 @@
 # ToolUp
 
-**English** | [简体中文](README_CN.md)
+[![npm version](https://img.shields.io/npm/v/@festoney8/toolup.svg?style=flat-square)](https://www.npmjs.com/package/@festoney8/toolup) [![npm license](https://img.shields.io/npm/l/@festoney8/toolup.svg?style=flat-square)](https://www.npmjs.com/package/@festoney8/toolup)
 
-ToolUp is an CLI tool for upgrading globally tools from these package managers:
+English | [简体中文](README_CN.md)
+
+ToolUp can update **global tools** from these package managers to latest:
 
 **npm / pnpm / bun / pip / pipx / uv / cargo / go / dotnet**
 
-ToolUp automatically detects available environments, checks for new versions, and lets you choose which tools to update.
+It detects env, checks updates, and lets you choose which to update.
+
+<a href="https://asciinema.org/a/GsJtTrEH2EsAzJn5" target="_blank"><img src="https://asciinema.org/a/GsJtTrEH2EsAzJn5.svg" /></a>
 
 ## Install / upgrade
 
@@ -28,9 +32,9 @@ ToolUp only handles globally installed tools. It skips local, editable, pinned, 
 
 ### Tips
 
-- Use **uv** to manage all Python ecosystem tools.
-- Use **npm** to manage all JavaScript ecosystem tools.
-- **pnpm** is not recommended for managing global tools because it has many bugs.
+- Recommended: use **uv** to manage all Python ecosystem tools.
+- Recommended: use **npm** to manage all JavaScript ecosystem tools.
+- **pnpm** is not recommended for managing global tools because it has some bugs.
 - On Linux and macOS, **pip** is not recommended for managing global tools.
 
 ### Version

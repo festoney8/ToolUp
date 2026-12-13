@@ -1,12 +1,16 @@
 # ToolUp
 
-[English](README.md) | **简体中文**
+[![npm version](https://img.shields.io/npm/v/@festoney8/toolup.svg?style=flat-square)](https://www.npmjs.com/package/@festoney8/toolup) [![npm license](https://img.shields.io/npm/l/@festoney8/toolup.svg?style=flat-square)](https://www.npmjs.com/package/@festoney8/toolup)
 
-ToolUp 是一个命令行工具，支持将这些包管理器的全局工具升级到最新：
+[English](README.md) | 简体中文
+
+ToolUp 能让这些包管理器安装的 **全局工具** 升级到最新版：
 
 **npm / pnpm / bun / pip / pipx / uv / cargo / go / dotnet**
 
-ToolUp 会自动探测环境、检查新版，由你指定要更新的工具。
+它会探测环境、检查新版，由你指定要更新的工具。
+
+<a href="https://asciinema.org/a/GsJtTrEH2EsAzJn5" target="_blank"><img src="https://asciinema.org/a/GsJtTrEH2EsAzJn5.svg" /></a>
 
 ## 安装/升级
 
