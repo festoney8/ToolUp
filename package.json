@@ -1,6 +1,6 @@
 {
   "name": "@festoney8/toolup",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Interactive CLI for checking and upgrading global tools across package managers.",
   "license": "MIT",
   "repository": {

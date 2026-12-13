@@ -1,3 +1,4 @@
+import pkg from '../../package.json' with { type: 'json' }
 import { confirm, intro, isCancel, log, outro } from '@clack/prompts'
 import pc from 'picocolors'
 import type { Check, Workflow } from '../app/workflow'
@@ -50,7 +51,7 @@ export async function runCli({ config, managers, flow, signal, logPath, progress
     outro('Finished')
   }
 
-  intro('ToolUp')
+  intro(`ToolUp v${pkg.version}`)
   progress.start('Scanning package managers')
   const scans = await flow.scan(managers)
   signal.throwIfAborted()
