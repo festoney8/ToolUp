@@ -10,7 +10,7 @@ ToolUp can update **global tools** from these package managers to latest:
 
 It detects env, checks updates, and lets you choose which to update.
 
-<a href="https://asciinema.org/a/GsJtTrEH2EsAzJn5" target="_blank"><img src="https://asciinema.org/a/GsJtTrEH2EsAzJn5.svg" /></a>
+![](images/toolup.webp)
 
 ## Install / upgrade
 

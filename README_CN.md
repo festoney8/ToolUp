@@ -10,7 +10,7 @@ ToolUp 能让这些包管理器安装的 **全局工具** 升级到最新版：
 
 它会探测环境、检查新版，由你指定要更新的工具。
 
-<a href="https://asciinema.org/a/GsJtTrEH2EsAzJn5" target="_blank"><img src="https://asciinema.org/a/GsJtTrEH2EsAzJn5.svg" /></a>
+![](images/toolup.webp)
 
 ## 安装/升级
 
