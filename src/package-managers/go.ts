@@ -2,6 +2,7 @@ import { readdir, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { delimiter, join } from 'node:path'
 import { z } from 'zod'
+import { TIMEOUT_MS } from '../config/timeouts'
 import { jsonOutput } from '../utils'
 import { version, type Version } from '../versions'
 import { probeOutput, stdout } from '../process/result'
@@ -57,19 +58,23 @@ export function go({ run, config, log, signal }: Context, files = executables): 
   let local: Version<'go'> | undefined
   let directories: string[] | undefined
   const env = () => ({ GOTOOLCHAIN: config.go.autoToolchain ? 'auto' : 'local' })
-  const query = async (...args: string[]) => stdout(await run('go', args, { env: env() })).trim()
+  async function query(timeout: number, ...args: string[]) {
+    return stdout(await run('go', args, { env: env(), timeout })).trim()
+  }
 
   async function binDirs() {
-    const bin = await query('env', 'GOBIN')
+    const bin = await query(TIMEOUT_MS.LIST, 'env', 'GOBIN')
     if (bin) return [bin]
-    const paths = (await query('env', 'GOPATH')).split(delimiter).filter(Boolean)
+    const paths = (await query(TIMEOUT_MS.LIST, 'env', 'GOPATH')).split(delimiter).filter(Boolean)
     return [...new Set([...paths, join(homedir(), 'go')].map((path) => join(path, 'bin')))]
   }
   return {
     name: 'go',
 
     async probe() {
-      const output = await probeOutput(run('go', ['env', 'GOVERSION'], { env: { GOTOOLCHAIN: 'local' } }))
+      const output = await probeOutput(
+        run('go', ['env', 'GOVERSION'], { env: { GOTOOLCHAIN: 'local' }, timeout: TIMEOUT_MS.PROBE }),
+      )
       local = version('go', output)
       return { version: local, supported: !!local && local.compareTo(version('go', 'go1.18')!) >= 0 }
     },
@@ -83,7 +88,7 @@ export function go({ run, config, log, signal }: Context, files = executables): 
         for (const file of await files(dir)) {
           signal?.throwIfAborted()
           try {
-            const text = await query('version', '-m', ...(json ? ['-json'] : []), join(dir, file))
+            const text = await query(TIMEOUT_MS.LIST, 'version', '-m', ...(json ? ['-json'] : []), join(dir, file))
             const tool = parseTool(text, json)
             if (!tool) log?.warn({ file }, 'Skipping unversioned Go binary')
             else if (!tools.has(tool.name)) tools.set(tool.name, tool)
@@ -104,7 +109,7 @@ export function go({ run, config, log, signal }: Context, files = executables): 
       for (const module of modules) {
         signal?.throwIfAborted()
         try {
-          const text = await query('list', '-m', '-json', `${module}@latest`)
+          const text = await query(TIMEOUT_MS.CHECK_UPDATES_ITEM, 'list', '-m', '-json', `${module}@latest`)
           const data = z.object({ Version: z.string(), GoVersion: z.string() }).parse(jsonOutput(text))
           const latest = version('semver', data.Version)
           const minimum = version('go', 'go' + data.GoVersion)
@@ -129,7 +134,10 @@ export function go({ run, config, log, signal }: Context, files = executables): 
 
     async update({ name, current, latest }) {
       if (current.compareTo(latest) >= 0) return { success: false }
-      const result = await run('go', ['install', `${name}@latest`], { env: env(), timeout: 1_800_000 })
+      const result = await run('go', ['install', `${name}@latest`], {
+        env: env(),
+        timeout: TIMEOUT_MS.COMPILE_UPDATE,
+      })
       return { success: result.exitCode === 0 }
     },
   }

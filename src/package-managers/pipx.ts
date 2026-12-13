@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { TIMEOUT_MS } from '../config/timeouts'
 import { jsonOutput } from '../utils'
 import { version } from '../versions'
 import { probeOutput, stdout } from '../process/result'
@@ -23,12 +24,12 @@ export function pipx({ run }: Context): Manager {
     name: 'pipx',
 
     async probe() {
-      const v = version('pep440', await probeOutput(run('pipx', ['--version'], { env })))
+      const v = version('pep440', await probeOutput(run('pipx', ['--version'], { env, timeout: TIMEOUT_MS.PROBE })))
       return { version: v, supported: !!v && v.compareTo(version('pep440', '1.16.0')!) >= 0 }
     },
 
     async list() {
-      const text = stdout(await run('pipx', ['list', '--output', 'json'], { env }))
+      const text = stdout(await run('pipx', ['list', '--output', 'json'], { env, timeout: TIMEOUT_MS.LIST }))
       const { venvs } = z.object({ venvs: z.record(z.string(), z.object({ metadata })) }).parse(jsonOutput(text))
       return Object.values(venvs).flatMap(({ metadata }) => {
         const { package: name, package_version, pinned, suffix } = metadata.main_package
@@ -40,7 +41,9 @@ export function pipx({ run }: Context): Manager {
     },
 
     async checkUpdates(list) {
-      const text = stdout(await run('pipx', ['list', '--outdated', '--output', 'json'], { env }))
+      const text = stdout(
+        await run('pipx', ['list', '--outdated', '--output', 'json'], { env, timeout: TIMEOUT_MS.CHECK_UPDATES }),
+      )
       const { data } = outdated.parse(jsonOutput(text))
       const tools = new Map(list.map((tool) => [tool.name, tool]))
       return data.packages.flatMap((row) => {
@@ -52,7 +55,7 @@ export function pipx({ run }: Context): Manager {
     },
 
     async update({ name }) {
-      const result = await run('pipx', ['upgrade', name, '--output', 'json'], { env, timeout: 600_000 })
+      const result = await run('pipx', ['upgrade', name, '--output', 'json'], { env, timeout: TIMEOUT_MS.UPDATE })
       const { status } = z.object({ status: z.string() }).parse(jsonOutput(result.stdout))
       return { success: status === 'success' }
     },

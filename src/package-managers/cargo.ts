@@ -1,5 +1,6 @@
 import findVersions from 'find-versions'
 import { z } from 'zod'
+import { TIMEOUT_MS } from '../config/timeouts'
 import { version, type Version } from '../versions'
 import { tryJson } from '../utils'
 import { probeOutput, stdout } from '../process/result'
@@ -45,15 +46,15 @@ export function cargo(
     name: 'cargo',
 
     async probe() {
-      const text = await probeOutput(run('cargo', ['--version'], { env }))
+      const text = await probeOutput(run('cargo', ['--version'], { env, timeout: TIMEOUT_MS.PROBE }))
       rust = version('semver', findVersions(text ?? '')[0])
       if (!rust || rust.compareTo(version('semver', '1.41.0')!) < 0) return { supported: false, version: rust }
-      binstall = (await probeOutput(run('cargo', ['binstall', '-h'], { env }))) !== undefined
+      binstall = (await probeOutput(run('cargo', ['binstall', '-h'], { env, timeout: TIMEOUT_MS.PROBE }))) !== undefined
       return { supported: true, version: rust, binstall }
     },
 
     async list() {
-      const text = stdout(await run('cargo', ['install', '--list'], { env }))
+      const text = stdout(await run('cargo', ['install', '--list'], { env, timeout: TIMEOUT_MS.LIST }))
       const tools = []
       for (const [, name, raw] of text.matchAll(/^([a-zA-Z][\w-]{0,63}) v(\S+):$/gm)) {
         const current = version('semver', raw)
@@ -68,7 +69,7 @@ export function cargo(
       const failures: unknown[] = []
       for (const tool of list) {
         signal?.throwIfAborted()
-        const timeout = AbortSignal.timeout(30_000)
+        const timeout = AbortSignal.timeout(TIMEOUT_MS.CARGO_INDEX)
         const url = indexUrl(tool.name)
         try {
           const response = await request(url, { signal: signal ? AbortSignal.any([signal, timeout]) : timeout })
@@ -98,7 +99,7 @@ export function cargo(
         args.push('--locked')
       const result = await run('cargo', [...args, name, '--version', latest.raw], {
         env,
-        timeout: 1_800_000,
+        timeout: TIMEOUT_MS.COMPILE_UPDATE,
       })
       return { success: result.exitCode === 0 }
     },

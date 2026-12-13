@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { execa } from 'execa'
 import type { Logger } from 'pino'
 import { whichCommand } from 'which-command'
+import { TIMEOUT_MS } from '../config/timeouts'
 import { cleanPath } from '../utils'
 
 export interface CommandOptions {
@@ -43,7 +44,7 @@ export function createProcesses(log?: Logger) {
         cwd,
         env,
         stdin: 'ignore',
-        timeout: options.timeout ?? 60_000,
+        timeout: options.timeout ?? TIMEOUT_MS.DEFAULT,
         cancelSignal: signal,
         reject: false,
         stripFinalNewline: false,

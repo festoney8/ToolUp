@@ -1,4 +1,5 @@
 import { validRange } from '@renovatebot/pep440'
+import { TIMEOUT_MS } from '../config/timeouts'
 import { version } from '../versions'
 import { probeOutput, stdout } from '../process/result'
 import type { Context, Manager } from './types'
@@ -25,19 +26,24 @@ export function uv({ run, config }: Context): Manager {
     name: 'uv',
 
     async probe() {
-      const text = await probeOutput(run('uv', ['self', 'version', '--short'], { env }))
+      const text = await probeOutput(run('uv', ['self', 'version', '--short'], { env, timeout: TIMEOUT_MS.PROBE }))
       const v = version('pep440', text?.split(/\s+/)[0])
       return { version: v, supported: !!v && v.compareTo(version('pep440', '0.10.10')!) >= 0 }
     },
 
     async list() {
-      return parse(stdout(await run('uv', ['tool', 'list', '--show-version-specifiers'], { env }))).map(
-        ({ name, current }) => ({ name, current }),
-      )
+      return parse(
+        stdout(await run('uv', ['tool', 'list', '--show-version-specifiers'], { env, timeout: TIMEOUT_MS.LIST })),
+      ).map(({ name, current }) => ({ name, current }))
     },
 
     async checkUpdates(list) {
-      const text = stdout(await run('uv', ['tool', 'list', '--outdated', '--show-version-specifiers'], { env }))
+      const text = stdout(
+        await run('uv', ['tool', 'list', '--outdated', '--show-version-specifiers'], {
+          env,
+          timeout: TIMEOUT_MS.CHECK_UPDATES,
+        }),
+      )
       const targets = new Map(parse(text).map((row) => [row.name, row.target]))
       return list.flatMap((tool) => {
         const latest = version('pep440', targets.get(tool.name))
@@ -47,7 +53,7 @@ export function uv({ run, config }: Context): Manager {
 
     async update({ name }) {
       const args = config.uv.ignoreVersionRange ? ['install', '--upgrade'] : ['upgrade']
-      const result = await run('uv', ['tool', ...args, '--no-progress', name], { env, timeout: 600_000 })
+      const result = await run('uv', ['tool', ...args, '--no-progress', name], { env, timeout: TIMEOUT_MS.UPDATE })
       return { success: result.exitCode === 0 }
     },
   }

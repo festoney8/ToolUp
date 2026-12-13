@@ -1,5 +1,6 @@
 import findVersions from 'find-versions'
 import { z } from 'zod'
+import { TIMEOUT_MS } from '../config/timeouts'
 import { version } from '../versions'
 import { jsonOutput } from '../utils'
 import { probeOutput, stdout } from '../process/result'
@@ -27,14 +28,14 @@ export function npm({ run, config, log }: Context): Manager {
     name: 'npm',
 
     async probe() {
-      const output = await probeOutput(run('npm', ['--version'], { env }))
+      const output = await probeOutput(run('npm', ['--version'], { env, timeout: TIMEOUT_MS.PROBE }))
       const v = version('semver', findVersions(output ?? '')[0])
       supportsScripts = !!v && v.compareTo(version('semver', '12.0.0')!) >= 0
       return { version: v, supported: !!v && v.compareTo(version('semver', '8.0.0')!) >= 0 }
     },
 
     async list() {
-      const text = stdout(await run('npm', ['ls', '-g', '--depth=0', '--json'], { env }))
+      const text = stdout(await run('npm', ['ls', '-g', '--depth=0', '--json'], { env, timeout: TIMEOUT_MS.LIST }))
       const { dependencies } = z.object({ dependencies: packages.optional() }).parse(jsonOutput(text))
       return Object.entries(dependencies ?? {}).flatMap(([name, p]) => {
         if (['npm', 'pnpm', 'bun', 'yarn'].includes(name)) return []
@@ -48,7 +49,7 @@ export function npm({ run, config, log }: Context): Manager {
     },
 
     async checkUpdates(list) {
-      const result = await run('npm', ['outdated', '-g', '--json'], { env })
+      const result = await run('npm', ['outdated', '-g', '--json'], { env, timeout: TIMEOUT_MS.CHECK_UPDATES })
       const data = outdated.parse(jsonOutput(result.stdout))
       if (data.error?.code) throw new Error(result.stderr || 'npm outdated failed')
       return list.flatMap((tool) => {
@@ -63,7 +64,7 @@ export function npm({ run, config, log }: Context): Manager {
     async update({ name }) {
       const allow = supportsScripts && config.npm.allowLifecycleScripts
       const result = await run('npm', ['update', '-g', name], {
-        timeout: 600_000,
+        timeout: TIMEOUT_MS.UPDATE,
         env: allow ? { ...env, npm_config_dangerously_allow_all_scripts: 'true' } : env,
       })
       const text = result.stdout + '\n' + result.stderr

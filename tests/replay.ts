@@ -31,9 +31,11 @@ const managedEnv = new Set([
   'DOTNET_CLI_TELEMETRY_OPTOUT',
 ])
 
+type FixtureOperation = 'probe' | 'list' | 'recheck' | 'checkUpdates' | 'update'
+
 interface Recording {
   commands: {
-    operation: string
+    operation: FixtureOperation
     executable: string
     args: string[]
     env: Record<string, string>
@@ -58,6 +60,21 @@ export function fixtures(manager: string) {
   return dirs(root).flatMap((version) => dirs(join(root, version)).map((scenario) => ({ manager, version, scenario })))
 }
 
+function expectedTimeout(manager: string, operation: FixtureOperation): number {
+  switch (operation) {
+    case 'probe':
+    case 'list':
+    case 'recheck':
+      return 15_000
+    case 'checkUpdates':
+      return manager === 'go' || manager === 'dotnet' ? 30_000 : 60_000
+    case 'update':
+      return manager === 'go' || manager === 'cargo' ? 1_800_000 : 600_000
+    default:
+      throw new Error(`Unexpected fixture operation: ${operation}`)
+  }
+}
+
 export function replay({ manager, version, scenario }: { manager: string; version: string; scenario: string }) {
   const dir = join(import.meta.dirname, 'fixtures', manager, version, scenario)
   const read = (file: string) => readFileSync(join(dir, file), 'utf8')
@@ -71,9 +88,7 @@ export function replay({ manager, version, scenario }: { manager: string; versio
     expect(file).toBe(record.executable)
     expect(args).toEqual(record.args)
     expect(record.stdin).toBe('ignore')
-    if (record.operation === 'update') {
-      expect(options.timeout).toBe(manager === 'go' || manager === 'cargo' ? 1_800_000 : 600_000)
-    }
+    expect(options.timeout).toBe(expectedTimeout(manager, record.operation))
     if (record.error || record.signal || record.exitCode === null) {
       commands.shift()
       throw Object.assign(new Error(record.error ?? record.signal ?? 'Missing exit code'), {

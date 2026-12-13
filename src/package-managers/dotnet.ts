@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { TIMEOUT_MS } from '../config/timeouts'
 import { jsonOutput } from '../utils'
 import { version } from '../versions'
 import { probeOutput, stdout } from '../process/result'
@@ -35,9 +36,12 @@ export function dotnet({ run, log, signal }: Context): Manager {
     name: 'dotnet',
 
     async probe() {
-      if ((await probeOutput(run('dotnet', ['tool', '-h'], { env }))) === undefined) return { supported: false }
-      const canSearch = (await probeOutput(run('dotnet', ['package', 'search', '-h'], { env }))) !== undefined
-      const text = await probeOutput(run('dotnet', ['--version'], { env }))
+      if ((await probeOutput(run('dotnet', ['tool', '-h'], { env, timeout: TIMEOUT_MS.PROBE }))) === undefined)
+        return { supported: false }
+      const canSearch =
+        (await probeOutput(run('dotnet', ['package', 'search', '-h'], { env, timeout: TIMEOUT_MS.PROBE }))) !==
+        undefined
+      const text = await probeOutput(run('dotnet', ['--version'], { env, timeout: TIMEOUT_MS.PROBE }))
       const v = version('nuget', text?.split(/\r?\n/)[0])
       json = !!v && v.compareTo(version('nuget', '9.0.100')!) >= 0
       return { version: v, supported: canSearch && !!v && v.compareTo(version('nuget', '8.0.200')!) >= 0 }
@@ -46,7 +50,7 @@ export function dotnet({ run, log, signal }: Context): Manager {
     async list() {
       const args = ['tool', 'list', '-g']
       if (json) args.push('--format', 'json')
-      const text = stdout(await run('dotnet', args, { env }))
+      const text = stdout(await run('dotnet', args, { env, timeout: TIMEOUT_MS.LIST }))
       const list = json ? packages.parse(jsonOutput(text)).data : parseTable(text)
       return list.flatMap((row) => {
         const current = version('nuget', row.version)
@@ -64,7 +68,7 @@ export function dotnet({ run, log, signal }: Context): Manager {
         const args = ['package', 'search', tool.name, '--exact-match', '--format', 'json']
         let data
         try {
-          const text = stdout(await run('dotnet', args, { env }))
+          const text = stdout(await run('dotnet', args, { env, timeout: TIMEOUT_MS.CHECK_UPDATES_ITEM }))
           data = search.parse(jsonOutput(text))
         } catch (err) {
           signal?.throwIfAborted()
@@ -92,7 +96,7 @@ export function dotnet({ run, log, signal }: Context): Manager {
       if (current.compareTo(latest) >= 0) return { success: false }
       const result = await run('dotnet', ['tool', 'update', '--ignore-failed-sources', '-g', name], {
         env,
-        timeout: 600_000,
+        timeout: TIMEOUT_MS.UPDATE,
       })
       return { success: result.exitCode === 0 }
     },

@@ -1,6 +1,7 @@
 import findVersions from 'find-versions'
 import isElevated from 'is-elevated'
 import { z } from 'zod'
+import { TIMEOUT_MS } from '../config/timeouts'
 import { version } from '../versions'
 import { jsonOutput, tryJson } from '../utils'
 import { probeOutput, stdout } from '../process/result'
@@ -16,7 +17,7 @@ export function pnpm({ run, config, log }: Context, elevated?: boolean, platform
     name: 'pnpm',
 
     async probe() {
-      const text = await probeOutput(run('pnpm', ['--version'], { env }))
+      const text = await probeOutput(run('pnpm', ['--version'], { env, timeout: TIMEOUT_MS.PROBE }))
       const v = version('semver', findVersions(text ?? '')[0])
       const blocked =
         v?.raw.startsWith('12.') &&
@@ -29,7 +30,7 @@ export function pnpm({ run, config, log }: Context, elevated?: boolean, platform
     },
 
     async list() {
-      const text = stdout(await run('pnpm', ['list', '-g', '--json'], { env }))
+      const text = stdout(await run('pnpm', ['list', '-g', '--json'], { env, timeout: TIMEOUT_MS.LIST }))
       const roots = z.array(z.object({ dependencies: dependencies.optional() })).parse(jsonOutput(text))
       return roots.flatMap((root) =>
         Object.entries(root.dependencies ?? {}).flatMap(([name, p]) => {
@@ -45,7 +46,10 @@ export function pnpm({ run, config, log }: Context, elevated?: boolean, platform
     },
 
     async checkUpdates(list) {
-      const result = await run('pnpm', ['outdated', '-g', '--format', 'json'], { env })
+      const result = await run('pnpm', ['outdated', '-g', '--format', 'json'], {
+        env,
+        timeout: TIMEOUT_MS.CHECK_UPDATES,
+      })
       const data = outdated.parse(jsonOutput(result.stdout))
       return list.flatMap((tool) => {
         const row = data[tool.name]
@@ -59,7 +63,7 @@ export function pnpm({ run, config, log }: Context, elevated?: boolean, platform
     async update({ name }) {
       const args = ['update', '--reporter=ndjson', '-g']
       if (config.pnpm.ignoreVersionRange) args.push('--latest')
-      const result = await run('pnpm', [...args, name], { env, timeout: 600_000 })
+      const result = await run('pnpm', [...args, name], { env, timeout: TIMEOUT_MS.UPDATE })
       const text = result.stdout + '\n' + result.stderr
       const success = result.exitCode === 0 && !/ERR_PNPM_|ERR!/.test(text)
       return { success, manual: success && text.split('\n').some((line) => ignored.safeParse(tryJson(line)).success) }
