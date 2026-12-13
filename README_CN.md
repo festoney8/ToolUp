@@ -1,8 +1,12 @@
 # ToolUp
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) | **简体中文**
 
-ToolUp 是一个交互式命令行工具，支持快速将 **npm、pnpm、bun、pip、pipx、uv、cargo、go、dotnet** 这 9 种包管理器安装的全局工具升级到最新。ToolUp 会自动探测环境、检查新版，由你指定要更新的工具。
+ToolUp 是一个命令行工具，支持将这些包管理器的全局工具升级到最新：
+
+**npm / pnpm / bun / pip / pipx / uv / cargo / go / dotnet**
+
+ToolUp 会自动探测环境、检查新版，由你指定要更新的工具。
 
 ## 快速运行
 
@@ -22,10 +26,14 @@ npm i -g toolup
 
 ToolUp 只处理全局安装的工具。对于无法安全更新的本地、可编辑、pin 版本及其他非 registry 来源，ToolUp 会跳过。
 
-- 推荐用 uv 管理所有 python 生态的工具
-- 推荐用 npm 管理所有 javascript 生态的工具
-- 不推荐用 pnpm 管理全局工具，因其 bug 较多
-- 对于 Linux/macOS 系统，不推荐用 pip 管理全局工具
+### 建议
+
+- 推荐用 **uv** 管理所有 Python 生态的工具
+- 推荐用 **npm** 管理所有 Javascript 生态的工具
+- 不推荐用 **pnpm** 管理全局工具，因其 bug 较多
+- 对于 Linux/macOS 系统，不推荐用 **pip** 管理全局工具
+
+### 版本
 
 | 包管理器 | 工具安装方式                | 最低版本               |
 | -------- | --------------------------- | ---------------------- |

@@ -1,8 +1,12 @@
 # ToolUp
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+**English** | [简体中文](README_CN.md)
 
-ToolUp is an interactive CLI for upgrading globally installed tools from nine package managers: **npm, pnpm, bun, pip, pipx, uv, cargo, go, and dotnet**. It automatically detects available environments, checks for new versions, and lets you choose which tools to update.
+ToolUp is an CLI tool for upgrading globally tools from these package managers:
+
+**npm / pnpm / bun / pip / pipx / uv / cargo / go / dotnet**
+
+ToolUp automatically detects available environments, checks for new versions, and lets you choose which tools to update.
 
 ## Quick start
 
@@ -22,10 +26,14 @@ Then run `toolup`.
 
 ToolUp only handles globally installed tools. It skips local, editable, pinned, and other non-registry sources that cannot be updated safely.
 
-- Use uv to manage all Python ecosystem tools.
-- Use npm to manage all JavaScript ecosystem tools.
-- pnpm is not recommended for managing global tools because it has many bugs.
-- On Linux and macOS, pip is not recommended for managing global tools.
+### Tips
+
+- Use **uv** to manage all Python ecosystem tools.
+- Use **npm** to manage all JavaScript ecosystem tools.
+- **pnpm** is not recommended for managing global tools because it has many bugs.
+- On Linux and macOS, **pip** is not recommended for managing global tools.
+
+### Version
 
 | Package manager | Installation method         | Minimum version        |
 | --------------- | --------------------------- | ---------------------- |
@@ -37,7 +45,7 @@ ToolUp only handles globally installed tools. It skips local, editable, pinned, 
 | uv              | `uv tool install <pkg>`     | uv 0.10.10+            |
 | go              | `go install <pkg>`          | go 1.18+               |
 | cargo           | `cargo install <pkg>`       | cargo 1.41+            |
-| .NET            | `dotnet tool install <pkg>` | dotnet 8.0.200+        |
+| dotnet          | `dotnet tool install <pkg>` | dotnet 8.0.200+        |
 
 ## Run settings
 
