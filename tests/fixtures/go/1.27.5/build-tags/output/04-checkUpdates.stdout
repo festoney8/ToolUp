@@ -1,0 +1,8 @@
+{
+	"Path": "github.com/golang-migrate/migrate/v4",
+	"Version": "v4.20.1",
+	"Query": "latest",
+	"Time": "2026-09-09T04:57:20Z",
+	"GoMod": "/var/tmp/tu-L8PhHl/gopath/pkg/mod/cache/download/github.com/golang-migrate/migrate/v4/@v/v4.20.1.mod",
+	"GoVersion": "1.25.11"
+}

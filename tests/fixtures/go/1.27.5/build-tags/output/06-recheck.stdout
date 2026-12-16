@@ -1,0 +1,62 @@
+{
+	"GoVersion": "go1.27.5",
+	"Path": "github.com/golang-migrate/migrate/v4/cmd/migrate",
+	"Main": {
+		"Path": "github.com/golang-migrate/migrate/v4",
+		"Version": "v4.20.1",
+		"Sum": "h1:2N/ToVTKrKl58ynBpgeVJ4In7VcLCjWTZtm4eP1LxhU="
+	},
+	"Deps": [
+		{
+			"Path": "github.com/lib/pq",
+			"Version": "v1.10.9",
+			"Sum": "h1:YXG7RB+JIjhP29X+OtkiDnYaXQwpS4JEWq7dtCCRUEw="
+		}
+	],
+	"Settings": [
+		{
+			"Key": "-buildmode",
+			"Value": "exe"
+		},
+		{
+			"Key": "-compiler",
+			"Value": "gc"
+		},
+		{
+			"Key": "-tags",
+			"Value": "postgres"
+		},
+		{
+			"Key": "DefaultGODEBUG",
+			"Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0"
+		},
+		{
+			"Key": "CGO_ENABLED",
+			"Value": "1"
+		},
+		{
+			"Key": "CGO_CFLAGS"
+		},
+		{
+			"Key": "CGO_CPPFLAGS"
+		},
+		{
+			"Key": "CGO_CXXFLAGS"
+		},
+		{
+			"Key": "CGO_LDFLAGS"
+		},
+		{
+			"Key": "GOARCH",
+			"Value": "amd64"
+		},
+		{
+			"Key": "GOOS",
+			"Value": "linux"
+		},
+		{
+			"Key": "GOAMD64",
+			"Value": "v1"
+		}
+	]
+}

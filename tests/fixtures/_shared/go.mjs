@@ -1,4 +1,7 @@
+import { strict as assert } from 'node:assert'
 import { writeFileSync, readdirSync, copyFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+
 export function go({ version, scenario: s, env, data, mkdir, path, run, prep, probe }) {
   const modern = Number(version.split('.')[1]) >= 25
   Object.assign(env, {
@@ -14,6 +17,26 @@ export function go({ version, scenario: s, env, data, mkdir, path, run, prep, pr
   const bin = mkdir('gopath/bin')
   if (s !== 'mixed') env.GOBIN = bin
   if (!run('list', 'go', 'env', 'GOBIN')) run('list', 'go', 'env', 'GOPATH')
+  const info = (op, file) => run(op, 'go', 'version', '-m', ...(modern ? ['-json'] : []), bin + '/' + file)
+  if (s === 'build-tags') {
+    const mod = 'github.com/golang-migrate/migrate/v4'
+    const main = mod + '/cmd/migrate'
+    copyFileSync(homedir() + '/go/bin/migrate', bin + '/migrate')
+    data.files = readdirSync(bin)
+    data.packages = [main + '@v4.19.0']
+    const initial = info('list', 'migrate')
+    assert(initial.includes('v4.19.0') && initial.includes('postgres'), '需要带 postgres 标签的 migrate v4.19.0')
+    data.config.autoToolchain = !modern
+    if (data.config.autoToolchain) env.GOTOOLCHAIN = 'auto'
+    run('checkUpdates', 'go', 'list', '-m', '-json', mod + '@latest')
+    run('update', 'go', 'install', '-tags=postgres', main + '@latest')
+    info('recheck', 'migrate')
+    assert(
+      data.commands.every((c) => c.exitCode === 0),
+      'migrate 采集失败，请检查工具链和网络',
+    )
+    return
+  }
   const toolchain = s.startsWith('toolchain'),
     mod = toolchain ? 'golang.org/x/tools' : 'golang.org/x/example',
     name = toolchain ? 'stringer' : 'hello'
@@ -33,7 +56,6 @@ export function go({ version, scenario: s, env, data, mkdir, path, run, prep, pr
     prep('go', '-C', path('dev'), 'build', '-o', bin + '/local', '.')
   }
   data.files = readdirSync(bin)
-  const info = (op, file) => run(op, 'go', 'version', '-m', ...(modern ? ['-json'] : []), bin + '/' + file)
   for (const f of data.files) info('list', f)
   if (s === 'empty') return
   data.config.autoToolchain = s === 'toolchain-auto'

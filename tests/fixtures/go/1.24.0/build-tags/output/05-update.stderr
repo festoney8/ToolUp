@@ -1,0 +1,5 @@
+go: downloading github.com/golang-migrate/migrate/v4 v4.20.1
+go: downloading github.com/golang-migrate/migrate v3.5.4+incompatible
+go: github.com/golang-migrate/migrate/v4@v4.20.1 requires go >= 1.25.11; switching to go1.26.12
+go: downloading go1.26.12 (linux/amd64)
+go: downloading github.com/lib/pq v1.10.9

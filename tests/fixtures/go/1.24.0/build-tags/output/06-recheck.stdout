@@ -1,0 +1,16 @@
+/var/tmp/tu-0UYPXA/gopath/bin/migrate: go1.26.12
+	path	github.com/golang-migrate/migrate/v4/cmd/migrate
+	mod	github.com/golang-migrate/migrate/v4	v4.20.1	h1:2N/ToVTKrKl58ynBpgeVJ4In7VcLCjWTZtm4eP1LxhU=
+	dep	github.com/lib/pq	v1.10.9	h1:YXG7RB+JIjhP29X+OtkiDnYaXQwpS4JEWq7dtCCRUEw=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-tags=postgres
+	build	DefaultGODEBUG=cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,urlstrictcolons=0
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
