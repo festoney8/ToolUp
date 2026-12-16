@@ -10,6 +10,7 @@ import type { Context, Manager, Tool } from './types'
 
 interface GoTool extends Tool {
   module: string
+  tags?: string
 }
 
 async function executables(dir: string) {
@@ -32,26 +33,35 @@ async function executables(dir: string) {
   }
 }
 
-const buildInfo = z.object({ Path: z.string(), Main: z.object({ Path: z.string(), Version: z.string() }) })
+const buildInfo = z.object({
+  Path: z.string(),
+  Main: z.object({ Path: z.string(), Version: z.string() }),
+  Settings: z.array(z.object({ Key: z.string(), Value: z.string().optional() })).optional(),
+})
 
 function parseBuild(text: string, json: boolean) {
   if (json) {
     const info = buildInfo.safeParse(jsonOutput(text))
-    if (info.success) return { name: info.data.Path, module: info.data.Main.Path, raw: info.data.Main.Version }
+    if (info.success) {
+      const { Path, Main, Settings } = info.data
+      const tags = Settings?.find((setting) => setting.Key === '-tags')?.Value
+      return { name: Path, module: Main.Path, raw: Main.Version, tags }
+    }
   } else {
     const name = /^\s*path\s+(\S+)\s*$/m.exec(text)?.[1]
     const mod = /^\s*mod\s+(\S+)\s+(\S+)/m.exec(text)
-    if (name && mod) return { name, module: mod[1]!, raw: mod[2]! }
+    const tags = /^\s*build\s+-tags=(\S+)\s*$/m.exec(text)?.[1]
+    if (name && mod) return { name, module: mod[1]!, raw: mod[2]!, tags }
   }
 }
 
 function parseTool(text: string, json: boolean): GoTool | undefined {
   const info = parseBuild(text, json)
   if (!info || !info.raw.startsWith('v')) return
-  const { name, module, raw } = info
+  const { name, module, raw, tags } = info
   if (![name, module].every((path) => /^[\w][\w./~-]*$/.test(path))) return
   const current = version('semver', raw)
-  if (current) return { name, module, current }
+  if (current) return { name, module, current, tags }
 }
 
 export function go({ run, config, log, signal }: Context, files = executables): Manager<GoTool> {
@@ -132,9 +142,9 @@ export function go({ run, config, log, signal }: Context, files = executables): 
       })
     },
 
-    async update({ name, current, latest }) {
+    async update({ name, current, latest, tags }) {
       if (current.compareTo(latest) >= 0) return { success: false }
-      const result = await run('go', ['install', `${name}@latest`], {
+      const result = await run('go', ['install', ...(tags ? [`-tags=${tags}`] : []), `${name}@latest`], {
         env: env(),
         timeout: TIMEOUT_MS.COMPILE_UPDATE,
       })

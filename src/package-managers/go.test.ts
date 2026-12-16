@@ -21,11 +21,21 @@ it.each(fixtures('go'))('$version $scenario', async (f) => {
   expect(env.supported).toBe(!['unsupported-version', 'unavailable'].includes(f.scenario))
   if (env.supported) {
     const list = await manager.list()
+    ctx.config.go.autoToolchain = auto
+    if (f.scenario === 'build-tags') {
+      const module = 'github.com/golang-migrate/migrate/v4'
+      const migrate = { name: module + '/cmd/migrate', module, tags: 'postgres' }
+      expect(list).toMatchObject([{ ...migrate, current: { raw: 'v4.19.0' } }])
+      const updates = await manager.checkUpdates(list)
+      expect(updates).toMatchObject([{ ...migrate, latest: { raw: 'v4.20.1' } }])
+      expect((await manager.update(updates[0]!)).success).toBe(true)
+      expect(await manager.list()).toMatchObject([{ ...migrate, current: { raw: 'v4.20.1' } }])
+      return ctx.done()
+    }
     const stringer = f.scenario.startsWith('toolchain')
     expect(list.map((p) => p.name)).toEqual(
       f.scenario === 'empty' ? [] : [stringer ? 'golang.org/x/tools/cmd/stringer' : 'golang.org/x/example/hello'],
     )
-    ctx.config.go.autoToolchain = auto
     const updates = await manager.checkUpdates(list)
     const blocked =
       ['1.18', '1.20.14', '1.21.0'].includes(f.version) ||
