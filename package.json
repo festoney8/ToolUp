@@ -1,6 +1,6 @@
 {
   "name": "@festoney8/toolup",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Interactive CLI for checking and upgrading global tools across package managers.",
   "license": "MIT",
   "repository": {
@@ -55,7 +55,7 @@
     "strip-ansi": "^7.2.0",
     "table": "^6.10.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "which-command": "^0.1.0",
     "zod": "^4.6.7"
