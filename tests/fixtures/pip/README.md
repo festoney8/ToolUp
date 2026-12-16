@@ -1,6 +1,6 @@
 # pip 样本
 
-[固定设计](../../../docs/包管理器/pip.md) · [离线使用约定](../README.md)
+[固定设计](../../../docs/design/包管理器/pip.md) · [离线使用约定](../README.md)
 
 Python 3.8 和 pip 20.1 是支持下限。23.0 开始检测 PEP 668。pyflakes 提供 CLI，click 仅作为库。普通场景在临时 venv 中安装指定 pip。
 

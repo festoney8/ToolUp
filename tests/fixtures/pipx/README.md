@@ -1,6 +1,6 @@
 # pipx 样本
 
-[固定设计](../../../docs/包管理器/pipx.md) · [离线使用约定](../README.md)
+[固定设计](../../../docs/design/包管理器/pipx.md) · [离线使用约定](../README.md)
 
 从 1.16.0 开始支持。独立 PIPX_HOME 中的 cowsay 用于 JSON 升级结果对照，另用 pyflakes 和 flake8 检验排除规则。
 

@@ -1,6 +1,6 @@
 # bun 样本
 
-[固定设计](../../../docs/包管理器/bun.md) · [离线使用约定](../README.md)
+[固定设计](../../../docs/design/包管理器/bun.md) · [离线使用约定](../README.md)
 
 从 1.2.12 开始支持。用独立 BUN_INSTALL 捕获树形列表和表格。esbuild 用于交叉验证两个开关。
 

@@ -1,6 +1,6 @@
 # cargo 样本
 
-[固定设计](../../../docs/包管理器/cargo.md) · [离线使用约定](../README.md)
+[固定设计](../../../docs/design/包管理器/cargo.md) · [离线使用约定](../README.md)
 
 1.41 起支持。1.51 至 1.99 使用 --locked。basic 使用本地 registry 中提供两个二进制的 toolup-fixture。另用 ripgrep 采集公共索引、编译和 binstall。所有安装均在临时 CARGO_HOME。
 

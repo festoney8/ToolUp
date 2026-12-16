@@ -1,6 +1,6 @@
 # pnpm 样本
 
-[固定设计](../../../docs/包管理器/pnpm.md) · [离线使用约定](../README.md)
+[固定设计](../../../docs/design/包管理器/pnpm.md) · [离线使用约定](../README.md)
 
 11.1.0 是支持下限。11.0 的候选版和稳定版均应拒绝。使用独立 PNPM_HOME，比较 semver 的 wanted 和 latest。
 

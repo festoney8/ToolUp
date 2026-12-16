@@ -1,6 +1,6 @@
 # dotnet 样本
 
-[固定设计](../../../docs/包管理器/dotnet.md) · [离线使用约定](../README.md)
+[固定设计](../../../docs/design/包管理器/dotnet.md) · [离线使用约定](../README.md)
 
 8.0.200 起支持，9.0.100 起使用 JSON 列表。dotnet-ef 用于测试 SDK 兼容性。临时 CLI 主目录和 NuGet 缓存均独立。
 

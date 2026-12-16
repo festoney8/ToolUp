@@ -1,6 +1,6 @@
 # npm 样本
 
-[固定设计](../../../docs/包管理器/npm.md) · [离线使用约定](../README.md)
+[固定设计](../../../docs/design/包管理器/npm.md) · [离线使用约定](../README.md)
 
 8 是支持下限。12 开始区分生命周期脚本策略。semver 用于跨主版本升级，esbuild 提供 postinstall。安装到临时 prefix。
 
