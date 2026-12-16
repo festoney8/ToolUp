@@ -52,12 +52,14 @@ go1.27.4-X:fieldtrack
 
 - 用 latest 版本后缀
 - 当前版本 >= 目标版本时不升级
+- 如果原 bin 文件有 tags 字段，升级时也要指定
 - 根据用户设置是否允许自动下载目标 go 版本用于编译，决定使用临时环境变量 `GOTOOLCHAIN=auto` 还是 `GOTOOLCHAIN=local`
 
 ```shell
-go install <MAIN_PKG_PATH>@latest
+go install [-tags=tag1,tag2] <MAIN_PKG_PATH>@latest
 # 举例
 go install github.com/go-delve/delve/cmd/dlv@latest
+go install -tags=postgres github.com/golang-migrate/migrate/v4/cmd/migrate@latest
 ```
 
 ### 升级结果
@@ -82,7 +84,9 @@ go install github.com/go-delve/delve/cmd/dlv@latest
 go version -m -json <BINARY>
 ```
 
-输出形如（已忽略无用字段）。Path 是 main package path，Main.Path 是 module path：
+输出形如（已忽略无用字段）。
+
+Path 是 main package path，Main.Path 是 module path，在 Settings 中寻找 key 是 `-tags` 的项。
 
 ```json
 {
@@ -93,6 +97,73 @@ go version -m -json <BINARY>
     "Version": "v1.27.2",
     "Sum": "h1:dhcjFjiVoQI53uwsG7EqYiMhdvFuywsBZx4KDOK+sYE="
   }
+}
+```
+
+或者
+
+```json
+{
+  "GoVersion": "go1.27.5",
+  "Path": "github.com/golang-migrate/migrate/v4/cmd/migrate",
+  "Main": {
+    "Path": "github.com/golang-migrate/migrate/v4",
+    "Version": "v4.20.1",
+    "Sum": "h1:2N/ToVTKrKl58ynBpgeVJ4In7VcLCjWTZtm4eP1LxhU="
+  },
+  "Deps": [
+    {
+      "Path": "github.com/lib/pq",
+      "Version": "v1.10.9",
+      "Sum": "h1:YXG7RB+JIjhP29X+OtkiDnYaXQwpS4JEWq7dtCCRUEw="
+    }
+  ],
+  "Settings": [
+    {
+      "Key": "-buildmode",
+      "Value": "exe"
+    },
+    {
+      "Key": "-compiler",
+      "Value": "gc"
+    },
+    {
+      "Key": "-tags",
+      "Value": "postgres"
+    },
+    {
+      "Key": "DefaultGODEBUG",
+      "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0"
+    },
+    {
+      "Key": "CGO_ENABLED",
+      "Value": "1"
+    },
+    {
+      "Key": "CGO_CFLAGS"
+    },
+    {
+      "Key": "CGO_CPPFLAGS"
+    },
+    {
+      "Key": "CGO_CXXFLAGS"
+    },
+    {
+      "Key": "CGO_LDFLAGS"
+    },
+    {
+      "Key": "GOARCH",
+      "Value": "amd64"
+    },
+    {
+      "Key": "GOOS",
+      "Value": "linux"
+    },
+    {
+      "Key": "GOAMD64",
+      "Value": "v1"
+    }
+  ]
 }
 ```
 
@@ -120,7 +191,11 @@ go version -m -json <BINARY>
 go version -m <BINARY>
 ```
 
-输出形如。从 path 行提取 main package path，从 mod 行提取 module path 和 version：
+输出形如：
+
+- 从 path 行提取 main package path
+- 从 mod 行提取 module path 和 version
+- 从 build 行提取构建参数 `-tags`，只有部分工具使用这一参数
 
 ```shell
 $ go version -m dlv
@@ -130,6 +205,17 @@ dlv: go1.27.4
         dep     github.com/cilium/ebpf  v0.22.0 h1:v2ktp0roffpOj2MMf3idtCQZOsAoC4BJbAJN+ke2bY=
         dep     github.com/cosiner/argv v0.1.0  h1:BVDiEL32lwHukgJKP87btEPenzrrHUjajs/8zyaqcXg=
         dep     github.com/cpuguy83/go-md2man/v2        v2.0.6  h1:XJtiaUW6dEEqVuZiMTN1ldk455QWwEIsMIJlo5vtkx0=
+        build   -buildmode=exe
+        build   -compiler=gc
+        build   DefaultGODEBUG=cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0
+        build   CGO_ENABLED=1
+        build   CGO_CFLAGS=
+        build   CGO_CPPFLAGS=
+        build   CGO_CXXFLAGS=
+        build   CGO_LDFLAGS=
+        build   GOARCH=amd64
+        build   GOOS=linux
+        build   GOAMD64=v1
 ```
 
 ```shell
@@ -139,6 +225,26 @@ gopls: go1.27.4
         mod     golang.org/x/tools/gopls        v0.24.0 h1:nPO/LffYa4sP62Ueuema5PPnZPGaZjGl+vZGvbTek4g=
         dep     github.com/BurntSushi/toml      v1.6.0  h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
         dep     github.com/fatih/camelcase      v1.0.0  h1:hxNvNX/xYBp0ovncs8WyWZrOrpBNub/JfaMvbURyft8=
+```
+
+```shell
+$ go version -m migrate
+migrate: go1.27.5
+        path    github.com/golang-migrate/migrate/v4/cmd/migrate
+        mod     github.com/golang-migrate/migrate/v4    v4.20.1 h1:2N/ToVTKrKl58ynBpgeVJ4In7VcLCjWTZtm4eP1LxhU=
+        dep     github.com/lib/pq       v1.10.9 h1:YXG7RB+JIjhP29X+OtkiDnYaXQwpS4JEWq7dtCCRUEw=
+        build   -buildmode=exe
+        build   -compiler=gc
+        build   -tags=postgres
+        build   DefaultGODEBUG=cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0
+        build   CGO_ENABLED=1
+        build   CGO_CFLAGS=
+        build   CGO_CPPFLAGS=
+        build   CGO_CXXFLAGS=
+        build   CGO_LDFLAGS=
+        build   GOARCH=amd64
+        build   GOOS=linux
+        build   GOAMD64=v1
 ```
 
 没有 mod 行或 mod 行为 `(devel)` 时跳过：
@@ -153,9 +259,11 @@ gopls: go1.27.4
 ^\s*path\s+(?<path>\S+)$
 
 ^\s*mod\s+(?<module>\S+)\s+(?<version>\S+)(?:\s+\S+)?\s*$
+
+^\s*build\s+(?<tag>-tags=\S+)\s*$
 ```
 
-`version` 再用 `semver.IsValid` 判断和比较。
+`version` 再用 `semver.IsValid` 判断和比较，tag 可能无捕获结果。
 
 ## 更新检测
 
@@ -166,6 +274,7 @@ go list -m -json <MODULE_PATH>@latest
 
 # 比如
 go list -m -json github.com/go-delve/delve@latest
+go list -m -json github.com/golang-migrate/migrate/v4@latest
 ```
 
 输出形如，取版本号：
